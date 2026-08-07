@@ -1,0 +1,13 @@
+{
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+    "java.compile.nullAnalysis.mode": "automatic"
+=======
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "automatic"
+>>>>>>> Stashed changes
+=======
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "automatic"
+>>>>>>> Stashed changes
+}
