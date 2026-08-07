@@ -1,10 +1,15 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
+import java.time.Instant;
 import java.util.Date;
 
+import devseniorproyectofinal.appjuegos.model.enums.OrderStatusEnum;
+import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -37,15 +42,16 @@ public class Order {
     private User user;
 
     @Column(name = "date")
-    private Date dateOrder;
+    private Instant dateOrder;
 
-    @Column(name = "status")
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @Column(name="status", nullable = false)
+    private OrderStatusEnum status;
 
     @Column(name = "total_amount")
     private Double totalAmount;
 
-    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private OrderDetails orderDetails;
 
 }

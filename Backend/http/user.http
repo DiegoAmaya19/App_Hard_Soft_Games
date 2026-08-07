@@ -46,6 +46,7 @@ GET http://localhost:8080/api/users/view/city/Bogota
 ###
 GET http://localhost:8080/api/users/view/name-containing/Jo
 
+###
 GET http://localhost:8080/api/users/count
 
 ###

@@ -26,7 +26,6 @@ import lombok.Setter;
 public class OrderDetails {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idOrden;
 
     @OneToOne(fetch = FetchType.EAGER)
