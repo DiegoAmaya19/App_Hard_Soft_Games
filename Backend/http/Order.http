@@ -1,0 +1,13 @@
+###
+POST http://localhost:8080/api/orders/register
+Content-Type: application/json
+
+{
+    "idUser": 4,
+    "status":"CREADA",
+    "orderDetailsRequestDTO": {
+        "idProduct": 1,
+        "quantity": 10,
+        "price": 15000.0
+    }
+}
