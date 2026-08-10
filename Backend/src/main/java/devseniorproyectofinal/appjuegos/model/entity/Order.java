@@ -1,10 +1,10 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
 import java.time.Instant;
-import java.util.Date;
+import java.util.List;
+import java.util.ArrayList;
 
 import devseniorproyectofinal.appjuegos.model.enums.OrderStatusEnum;
-import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,17 +16,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@AllArgsConstructor
-@NoArgsConstructor
 @Getter
 @Setter
 @Builder
@@ -37,8 +33,8 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idOrder;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_user")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_user", nullable = false)
     private User user;
 
     @Column(name = "date")
@@ -51,7 +47,13 @@ public class Order {
     @Column(name = "total_amount")
     private Double totalAmount;
 
-    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private OrderDetails orderDetails;
+    @Builder.Default
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OrderDetails> orderDetails = new ArrayList<>();
+
+    public void addOrderDetail(OrderDetails detail) {
+        orderDetails.add(detail);
+        detail.setOrder(this);
+    }
 
 }

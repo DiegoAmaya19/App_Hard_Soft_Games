@@ -8,6 +8,7 @@ import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
 import devseniorproyectofinal.appjuegos.model.entity.Order;
 import devseniorproyectofinal.appjuegos.model.entity.OrderDetails;
 import devseniorproyectofinal.appjuegos.model.enums.OrderStatusEnum;
+import devseniorproyectofinal.appjuegos.repository.OrderRepository;
 import devseniorproyectofinal.appjuegos.repository.UserRepository;
 import devseniorproyectofinal.appjuegos.services.OrderService;
 import jakarta.transaction.Transactional;
@@ -18,31 +19,33 @@ import lombok.RequiredArgsConstructor;
 public class OrderServiceImpl implements OrderService {
 
         private final UserRepository userRepository;
+        private final OrderRepository orderRepository;
 
         @Override
         @Transactional
         public Order createOrder(OrderRequestDTO orderRequestDTO) {
 
-                Order entity = Order.builder()
-                                .user(userRepository.findById(orderRequestDTO.idUser())
-                                                .orElseThrow(() -> new RuntimeException("User not found")))
-                                .dateOrder(Instant.now())
-                                .status(OrderStatusEnum.valueOf(orderRequestDTO.status().toUpperCase()))
-                                .totalAmount(orderRequestDTO.orderDetailsRequestDTO().quantity()
-                                                * orderRequestDTO.orderDetailsRequestDTO().price())
-                                .build();
+                // Order entity = Order.builder()
+                //                 .user(userRepository.findById(orderRequestDTO.idUser())
+                //                                 .orElseThrow(() -> new RuntimeException("User not found")))
+                //                 .dateOrder(Instant.now())
+                //                 .status(OrderStatusEnum.valueOf(orderRequestDTO.status().toUpperCase()))
+                //                 .totalAmount(orderRequestDTO.orderDetailsRequestDTO().quantity() * orderRequestDTO.orderDetailsRequestDTO().price())
+                //                 .build();
 
-                OrderDetails orderDetails = OrderDetails.builder()
-                                .idProduct(orderRequestDTO.orderDetailsRequestDTO().idProduct())
-                                .quantity(orderRequestDTO.orderDetailsRequestDTO().quantity())
-                                .price(orderRequestDTO.orderDetailsRequestDTO().price())
-                                .build();
+                // OrderDetails orderDetails = OrderDetails.builder()
+                //                 .idProduct(orderRequestDTO.orderDetailsRequestDTO().idProduct())
+                //                 .quantity(orderRequestDTO.orderDetailsRequestDTO().quantity())
+                //                 .price(orderRequestDTO.orderDetailsRequestDTO().price())
+                //                 .build();
 
-                // Establecer la relación bidireccional
-                orderDetails.setOrder(entity);
-                entity.setOrderDetails(orderDetails);
+                // // Establecer la relación bidireccional
+                // orderDetails.setOrder(entity);
+                // entity.setOrderDetails(orderDetails);
 
-                return entity;
+                // return orderRepository.save(entity);
+
+                return null; // Placeholder return statement, replace with actual implementation
 
         }
 

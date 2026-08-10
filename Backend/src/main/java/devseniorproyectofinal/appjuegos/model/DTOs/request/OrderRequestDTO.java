@@ -5,9 +5,6 @@ import jakarta.validation.constraints.Pattern;
 
 // DTO request
 public record OrderRequestDTO(
-
-    @NotBlank(message = "Id user es obligatorio")
-    Long idUser,
     
     @NotBlank(message = "Status es obligatorio")
     @Pattern(regexp = "^[A-Z]{5,20}$", message = "Falle en el formato")

@@ -8,6 +8,6 @@ Content-Type: application/json
     "orderDetailsRequestDTO": {
         "idProduct": 1,
         "quantity": 10,
-        "price": 15000.0
+        "price": 15000.0 
     }
 }

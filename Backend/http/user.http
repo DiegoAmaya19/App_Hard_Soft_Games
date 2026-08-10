@@ -3,16 +3,16 @@ POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-    "username": "JuanJose",
-    "password": "juanjose211",
+    "username": "HumbertoTorres",
+    "password": "humber3343",
     "idTypeUser": 1,
     "userDetailsRequestDTO":{
-        "name": "Juan Jose",
-        "lastName": "Martinez Sanchez",
-        "email": "jujose@gmail.com",
-        "address": "Cra 21 # 54 - 55",
-        "phone": "3213374832",
-        "city": "Paris"
+        "name": "Humberto",
+        "lastName": "Torres",
+        "email": "humbertorr@gmail.com",
+        "address": "Cra 22 # 57 - 99",
+        "phone": "3422435690",
+        "city": "Bogota"
     }
 }
 

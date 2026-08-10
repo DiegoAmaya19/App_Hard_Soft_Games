@@ -8,10 +8,7 @@ public record OrderDetailsRequestDTO (
     Long idProduct,
 
     @NotNull(message = "Quantity es obligatorio")
-    Integer quantity,
-
-    @NotNull(message = "Price es obligatorio")
-    Double price
+    Integer quantity
 
 ) {
     

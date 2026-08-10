@@ -1,18 +1,19 @@
 package devseniorproyectofinal.appjuegos.model.DTOs.response;
 
+import java.time.Instant;
+import java.util.List;
+
 public record OrderResponse (
-
+    
+    String nameUser,
+    
+    Instant dateOrder,
+    
     String status,
-
-    String date,
-
-    Long idUser,
-
-    Long idProduct,
-
-    int quantity,
-
-    double unitPrice
+    
+    double totalAmount,
+    
+    List<OrderDetailsResponseDTO> orderDetailsResponse
 
 ){
     
