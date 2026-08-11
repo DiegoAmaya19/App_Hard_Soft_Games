@@ -1,5 +1,6 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.ArrayList;
@@ -45,7 +46,7 @@ public class Order {
     private OrderStatusEnum status;
 
     @Column(name = "total_amount")
-    private Double totalAmount;
+    private BigDecimal totalAmount;
 
     @Builder.Default
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)

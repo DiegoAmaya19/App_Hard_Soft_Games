@@ -50,19 +50,20 @@ GET http://localhost:8080/api/users/view/name-containing/Jo
 GET http://localhost:8080/api/users/count
 
 ###
-PUT http://localhost:8080/api/users/update/16
+PUT http://localhost:8080/api/users/update/5
 Content-Type: application/json
+
 {
-    "username": "LauraSofia",
-    "password": "laurasofiakey16",
+    "username": "JuanGerrero",
+    "password": "juanw4343fdf",
     "idTypeUser": 2,
     "userDetailsRequestDTO": {
-        "name": "Laura Sofia",
-        "lastName": "Gaitan Vargas",
-        "email": "laurasgaitan@gmail.com",
-        "address": "Avenida 19 # 100 - 30",
-        "phone": "3001234567",
-        "city": "Pereira"
+        "name": "Juan Alejandro",
+        "lastName": "Gerrero Mora",
+        "email": "juangerr@gmail.com",
+        "address": "Avenida 87 # 44 - 11",
+        "phone": "3215869781",
+        "city": "Manizalez"
     }
 }
 

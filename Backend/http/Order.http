@@ -6,11 +6,11 @@ Content-Type: application/json
     "idUser": 5,
     "orderDetailsRequestDTO": [
         {
-            "idProduct": 4,
+            "idProduct": 7,
             "quantity": 5
         },
             {
-            "idProduct": 6,
+            "idProduct": 10,
             "quantity": 7
         }    
     ]

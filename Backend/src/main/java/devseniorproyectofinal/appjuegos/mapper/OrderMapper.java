@@ -4,7 +4,6 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
-import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderDetailsRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
@@ -33,11 +32,5 @@ public interface OrderMapper {
     @Mapping(target = "quantity", source = "quantity")
     @Mapping(target = "unitPrice", source = "product.productDetails.price")
     OrderDetailsResponseDTO toOrderDetailsResponseDTO(OrderDetails orderDetails);
-
-    @Mapping(target = "idOrden", ignore = true)
-    @Mapping(target = "order", ignore = true)
-    @Mapping(target = "product", ignore = true)
-    @Mapping(target = "quantity", source = "quantity")
-    OrderDetails toOrderDetailsEntity(OrderDetailsRequestDTO dto);
     
 }
