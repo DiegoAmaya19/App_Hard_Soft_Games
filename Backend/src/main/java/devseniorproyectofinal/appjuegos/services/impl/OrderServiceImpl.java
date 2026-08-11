@@ -1,14 +1,18 @@
 package devseniorproyectofinal.appjuegos.services.impl;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import devseniorproyectofinal.appjuegos.mapper.OrderMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 import devseniorproyectofinal.appjuegos.model.entity.Order;
 import devseniorproyectofinal.appjuegos.model.entity.OrderDetails;
-import devseniorproyectofinal.appjuegos.model.enums.OrderStatusEnum;
 import devseniorproyectofinal.appjuegos.repository.OrderRepository;
+import devseniorproyectofinal.appjuegos.repository.ProductRepository;
 import devseniorproyectofinal.appjuegos.repository.UserRepository;
 import devseniorproyectofinal.appjuegos.services.OrderService;
 import jakarta.transaction.Transactional;
@@ -20,32 +24,42 @@ public class OrderServiceImpl implements OrderService {
 
         private final UserRepository userRepository;
         private final OrderRepository orderRepository;
+        private final OrderMapper orderMapper;
+        private final ProductRepository productRepository;
 
         @Override
         @Transactional
-        public Order createOrder(OrderRequestDTO orderRequestDTO) {
+        public OrderResponse createOrder(OrderRequestDTO orderRequestDTO) {
 
-                // Order entity = Order.builder()
-                //                 .user(userRepository.findById(orderRequestDTO.idUser())
-                //                                 .orElseThrow(() -> new RuntimeException("User not found")))
-                //                 .dateOrder(Instant.now())
-                //                 .status(OrderStatusEnum.valueOf(orderRequestDTO.status().toUpperCase()))
-                //                 .totalAmount(orderRequestDTO.orderDetailsRequestDTO().quantity() * orderRequestDTO.orderDetailsRequestDTO().price())
-                //                 .build();
+                Order entity = orderMapper.toEntity(orderRequestDTO);
 
-                // OrderDetails orderDetails = OrderDetails.builder()
-                //                 .idProduct(orderRequestDTO.orderDetailsRequestDTO().idProduct())
-                //                 .quantity(orderRequestDTO.orderDetailsRequestDTO().quantity())
-                //                 .price(orderRequestDTO.orderDetailsRequestDTO().price())
-                //                 .build();
+                entity.setUser(userRepository.findById(orderRequestDTO.idUser())
+                                .orElseThrow(() -> new RuntimeException("Usuario no encontrado")));
 
-                // // Establecer la relación bidireccional
-                // orderDetails.setOrder(entity);
-                // entity.setOrderDetails(orderDetails);
+                entity.setDateOrder(Instant.now());
 
-                // return orderRepository.save(entity);
+                orderRequestDTO.orderDetailsRequestDTO().stream()
+                                .forEach(i -> {
+                                        var product = productRepository.findById(i.idProduct()).orElseThrow(
+                                                        () -> new RuntimeException("Usuario no encontrado"));
+                                        
+                                        OrderDetails orderDetail = orderMapper.toOrderDetailsEntity(i);
 
-                return null; // Placeholder return statement, replace with actual implementation
+                                        orderDetail.setOrder(entity);
+                                        orderDetail.setProduct(product);
+                                        
+                                        entity.addOrderDetail(orderDetail);
+
+                                });
+
+                entity.setTotalAmount(entity.getOrderDetails().stream()
+                                .mapToDouble(detail -> detail.getQuantity()
+                                                * (detail.getProduct().getProductDetails().getPrice()).doubleValue())
+                                .sum());
+
+                var orderResponse = orderMapper.toResponse(orderRepository.save(entity));
+
+                return orderResponse;
 
         }
 

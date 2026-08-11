@@ -1,19 +1,23 @@
 package devseniorproyectofinal.appjuegos.mapper;
 
+import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
+import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderDetailsRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 import devseniorproyectofinal.appjuegos.model.entity.Order;
 import devseniorproyectofinal.appjuegos.model.entity.OrderDetails;
 
+@Mapper(componentModel = "spring", nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface OrderMapper {
     
     @Mapping(target = "idOrder", ignore = true)
     @Mapping(target = "user", ignore = true)
     @Mapping(target = "dateOrder", ignore = true)
-    @Mapping(target = "status", ignore = true)
+    @Mapping(target = "status", source = "status", defaultValue = "CREADA")
     @Mapping(target = "totalAmount", ignore = true)
     @Mapping(target = "orderDetails", ignore = true)
     Order toEntity(OrderRequestDTO dto);
@@ -29,5 +33,11 @@ public interface OrderMapper {
     @Mapping(target = "quantity", source = "quantity")
     @Mapping(target = "unitPrice", source = "product.productDetails.price")
     OrderDetailsResponseDTO toOrderDetailsResponseDTO(OrderDetails orderDetails);
+
+    @Mapping(target = "idOrden", ignore = true)
+    @Mapping(target = "order", ignore = true)
+    @Mapping(target = "product", ignore = true)
+    @Mapping(target = "quantity", source = "quantity")
+    OrderDetails toOrderDetailsEntity(OrderDetailsRequestDTO dto);
     
 }

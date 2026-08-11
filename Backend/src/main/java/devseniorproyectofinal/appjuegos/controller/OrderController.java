@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
-import devseniorproyectofinal.appjuegos.model.entity.Order;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 import devseniorproyectofinal.appjuegos.services.OrderService;
 import lombok.RequiredArgsConstructor;
 
@@ -20,7 +20,7 @@ public class OrderController {
 
     // Metodo para la creacion de una orden C -> Create
     @PostMapping("/register")
-    public ResponseEntity<Order> registerOrder(@RequestBody OrderRequestDTO orderRequestDTO) {
+    public ResponseEntity<OrderResponse> registerOrder(@RequestBody OrderRequestDTO orderRequestDTO) {
         return ResponseEntity.ok(orderService.createOrder(orderRequestDTO));
     }
 

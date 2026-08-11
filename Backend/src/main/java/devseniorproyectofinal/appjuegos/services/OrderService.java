@@ -1,12 +1,12 @@
 package devseniorproyectofinal.appjuegos.services;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
-import devseniorproyectofinal.appjuegos.model.entity.Order;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 
 public interface OrderService {
     
     //Metodo de Create
-    Order createOrder(OrderRequestDTO orderRequestDTO);
+    OrderResponse createOrder(OrderRequestDTO orderRequestDTO);
 
     // Metodo de Read for Id
     // void readOrderById(Long id);
