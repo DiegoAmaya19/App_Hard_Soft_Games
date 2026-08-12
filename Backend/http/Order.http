@@ -3,15 +3,15 @@ POST http://localhost:8080/api/orders/register
 Content-Type: application/json
 
 {
-    "idUser": 5,
+    "idUser": 15,
     "orderDetailsRequestDTO": [
         {
-            "idProduct": 7,
-            "quantity": 5
+            "idProduct": 6,
+            "quantity": 1
         },
             {
-            "idProduct": 10,
-            "quantity": 7
+            "idProduct": 13,
+            "quantity": 1
         }    
     ]
 }
