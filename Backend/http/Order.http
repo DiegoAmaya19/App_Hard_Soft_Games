@@ -9,9 +9,24 @@ Content-Type: application/json
             "idProduct": 6,
             "quantity": 1
         },
-            {
+        {
             "idProduct": 13,
             "quantity": 1
         }    
     ]
 }
+
+###
+GET http://localhost:8080/api/orders/id/1
+
+###
+GET http://localhost:8080/api/orders/all
+
+###
+GET http://localhost:8080/api/orders/idUser/5
+
+###
+GET http://localhost:8080/api/orders/nameUser/Maria
+
+###
+GET http://localhost:8080/api/orders/range?startDate=2026-08-10&endDate=2026-08-14
