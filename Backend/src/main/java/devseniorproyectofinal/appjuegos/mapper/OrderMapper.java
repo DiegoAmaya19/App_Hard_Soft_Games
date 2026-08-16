@@ -23,7 +23,6 @@ public interface OrderMapper {
 
 
     @Mapping(target = "nameUser", expression = "java(order.getUser().getUserDetails().getName() + \" \" + order.getUser().getUserDetails().getLastName())")
-    // @Mapping(target = "nameUser", source = "user.userDetails.name")
     @Mapping(target = "dateOrder", source = "dateOrder")
     @Mapping(target = "status", source = "status")
     @Mapping(target = "totalAmount", source = "totalAmount")
