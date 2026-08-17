@@ -74,7 +74,15 @@ public class OrderServiceImpl implements OrderService {
 
         // Guardamos la orden en la base de datos y convertimos la entity a DTO para
         // devolverla al cliente
-        var orderResponse = orderMapper.toResponse(orderRepository.save(entity));
+
+        OrderResponse orderResponse = new OrderResponse();
+
+        try {
+            orderResponse = orderMapper.toResponse(orderRepository.save(entity));
+        } catch (Exception e) {
+            e.getMessage();
+            orderResponse = null;
+        }
 
         return orderResponse;
 
@@ -85,7 +93,14 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> readAllOrders() {
 
         return orderRepository.findAll().stream()
-                .map(orderMapper::toResponse)
+                .map(t -> {
+                    try {
+                        return orderMapper.toResponse(t);
+                    } catch (Exception e) {
+                        e.getMessage();
+                        return null;
+                    }
+                })
                 .toList();
 
     }
@@ -94,24 +109,42 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public OrderResponse readOrderById(Long id) {
 
-        return orderMapper.toResponse(orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Orden no encontrada")));
-
+        try {
+            return orderMapper.toResponse(orderRepository.findById(id)
+                    .orElseThrow(() -> new RuntimeException("Orden no encontrada")));
+        } catch (Exception e) {
+            e.getMessage();
+            return null;
+        }
     }
 
     @Override
     public List<OrderResponse> readOrderByUserId(Long idUser) {
 
         return orderRepository.findByUserIdUser(idUser).stream()
-                .map(orderMapper::toResponse)
+                .map(t -> {
+                    try {
+                        return orderMapper.toResponse(t);
+                    } catch (Exception e) {
+                        e.getMessage();
+                        return null;
+                    }
+                })
                 .toList();
     }
 
     @Override
     public List<OrderResponse> readOrderByUserName(String nameUser) {
-        
+
         return orderRepository.findByUserUsernameContaining(nameUser).stream()
-                .map(orderMapper::toResponse)
+                .map(t -> {
+                    try {
+                        return orderMapper.toResponse(t);
+                    } catch (Exception e) {
+                        e.getMessage();
+                        return null;
+                    }
+                })
                 .toList();
 
     }
@@ -119,8 +152,16 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public List<OrderResponse> getOrdersByDateRange(Instant startDate, Instant endDate) {
 
-        return orderRepository.findByDateOrderBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString())).stream()
-                .map(orderMapper::toResponse)
+        return orderRepository
+                .findByDateOrderBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString())).stream()
+                .map(t -> {
+                    try {
+                        return orderMapper.toResponse(t);
+                    } catch (Exception e) {
+                        e.getMessage();
+                        return null;
+                    }
+                })
                 .toList();
     }
 

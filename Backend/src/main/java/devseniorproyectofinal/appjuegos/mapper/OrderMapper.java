@@ -27,7 +27,7 @@ public interface OrderMapper {
     @Mapping(target = "status", source = "status")
     @Mapping(target = "totalAmount", source = "totalAmount")
     @Mapping(target = "orderDetailsResponse", source = "orderDetails")
-    OrderResponse toResponse(Order order);
+    OrderResponse toResponse(Order order) throws Exception;
 
     @Mapping(target = "nameProduct", source = "product.nameProduct")
     @Mapping(target = "quantity", source = "quantity")
