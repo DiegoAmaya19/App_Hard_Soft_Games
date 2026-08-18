@@ -22,6 +22,7 @@ public interface OrderMapper {
     Order toEntity(OrderRequestDTO dto);
 
 
+    @Mapping(target = "idOrder", source = "idOrder")
     @Mapping(target = "nameUser", expression = "java(order.getUser().getUserDetails().getName() + \" \" + order.getUser().getUserDetails().getLastName())")
     @Mapping(target = "dateOrder", source = "dateOrder")
     @Mapping(target = "status", source = "status")

@@ -11,6 +11,7 @@ import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 import devseniorproyectofinal.appjuegos.model.entity.Order;
 import devseniorproyectofinal.appjuegos.model.entity.OrderDetails;
+import devseniorproyectofinal.appjuegos.model.enums.OrderStatusEnum;
 import devseniorproyectofinal.appjuegos.repository.OrderRepository;
 import devseniorproyectofinal.appjuegos.repository.ProductRepository;
 import devseniorproyectofinal.appjuegos.repository.UserRepository;
@@ -47,7 +48,7 @@ public class OrderServiceImpl implements OrderService {
         orderRequestDTO.orderDetailsRequestDTO().stream()
                 .forEach(i -> {
                     var product = productRepository.findById(i.idProduct()).orElseThrow(
-                            () -> new RuntimeException("Producto no encontrado"));
+                            () -> new RuntimeException("Producto con id " + i.idProduct() + " no encontrado"));
 
                     // Creamos el OrderDetails como entity para la entity Order
                     OrderDetails orderDetail = new OrderDetails();
@@ -75,21 +76,18 @@ public class OrderServiceImpl implements OrderService {
         // Guardamos la orden en la base de datos y convertimos la entity a DTO para
         // devolverla al cliente
 
-        OrderResponse orderResponse = new OrderResponse();
-
         try {
-            orderResponse = orderMapper.toResponse(orderRepository.save(entity));
+            return orderMapper.toResponse(orderRepository.save(entity));
         } catch (Exception e) {
             e.getMessage();
-            orderResponse = null;
+            return null;
         }
-
-        return orderResponse;
 
     }
 
     // Busqueda de todas las ordenes
     @Override
+    @Transactional
     public List<OrderResponse> readAllOrders() {
 
         return orderRepository.findAll().stream()
@@ -107,6 +105,7 @@ public class OrderServiceImpl implements OrderService {
 
     // Busqueda por ID Order
     @Override
+    @Transactional
     public OrderResponse readOrderById(Long id) {
 
         try {
@@ -119,6 +118,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional
     public List<OrderResponse> readOrderByUserId(Long idUser) {
 
         return orderRepository.findByUserIdUser(idUser).stream()
@@ -134,6 +134,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional
     public List<OrderResponse> readOrderByUserName(String nameUser) {
 
         return orderRepository.findByUserUsernameContaining(nameUser).stream()
@@ -150,6 +151,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional
     public List<OrderResponse> getOrdersByDateRange(Instant startDate, Instant endDate) {
 
         return orderRepository
@@ -163,6 +165,22 @@ public class OrderServiceImpl implements OrderService {
                     }
                 })
                 .toList();
+    }
+
+    @Override
+    public List<OrderResponse> readOrderByStatus(String status) {
+
+        return orderRepository.findByStatus(OrderStatusEnum.valueOf(status)).stream()
+                .map(t -> {
+                    try {
+                        return orderMapper.toResponse(t);
+                    } catch (Exception e) {
+                        e.getMessage();
+                        return null;
+                    }
+                })
+                .toList();
+
     }
 
 }

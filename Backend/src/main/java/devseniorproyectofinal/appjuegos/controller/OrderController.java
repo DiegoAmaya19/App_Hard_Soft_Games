@@ -1,5 +1,6 @@
 package devseniorproyectofinal.appjuegos.controller;
 
+import java.net.URI;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
@@ -22,8 +24,8 @@ import devseniorproyectofinal.appjuegos.services.OrderService;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/orders")
+@RequiredArgsConstructor
 public class OrderController {
 
     private final OrderService orderService;
@@ -32,7 +34,16 @@ public class OrderController {
     @PostMapping("/register")
     public ResponseEntity<OrderResponse> registerOrder(@RequestBody OrderRequestDTO orderRequestDTO) {
 
-        return ResponseEntity.ok(orderService.createOrder(orderRequestDTO));
+        OrderResponse newOrder = orderService.createOrder(orderRequestDTO);
+
+        URI location = MvcUriComponentsBuilder
+                .fromMethodCall(
+                        MvcUriComponentsBuilder.on(OrderController.class)
+                                .getOrderById(newOrder.idOrder()))
+                .build()
+                .toUri();
+
+        return ResponseEntity.created(location).body(newOrder);
 
     }
 
@@ -66,6 +77,7 @@ public class OrderController {
 
     @GetMapping("/range")
     public ResponseEntity<List<OrderResponse>> getOrdersByRange(
+
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
 
@@ -76,6 +88,15 @@ public class OrderController {
         Instant end = endDate.atTime(LocalTime.MAX).toInstant(ZoneOffset.UTC);
 
         return ResponseEntity.ok(orderService.getOrdersByDateRange(start, end));
+
+    }
+
+    @GetMapping("/status/{status}")
+    public ResponseEntity<List<OrderResponse>> gerOrderByStatus(@PathVariable String status)
+    {
+
+        return ResponseEntity.ok(orderService.readOrderByStatus(status));
+
     }
 
 }

@@ -3,14 +3,14 @@ POST http://localhost:8080/api/orders/register
 Content-Type: application/json
 
 {
-    "idUser": 15,
+    "idUser": 6,
     "orderDetailsRequestDTO": [
         {
-            "idProduct": 6,
+            "idProduct": 2,
             "quantity": 1
         },
         {
-            "idProduct": 13,
+            "idProduct": 1,
             "quantity": 1
         }    
     ]
@@ -30,3 +30,6 @@ GET http://localhost:8080/api/orders/nameUser/Juan
 
 ###
 GET http://localhost:8080/api/orders/range?startDate=2026-08-10&endDate=2026-08-14
+
+###
+GET http://localhost:8080/api/orders/status/CREADA
