@@ -1,5 +1,6 @@
 package devseniorproyectofinal.appjuegos.services;
 
+import java.sql.SQLException;
 import java.time.Instant;
 import java.util.List;
 

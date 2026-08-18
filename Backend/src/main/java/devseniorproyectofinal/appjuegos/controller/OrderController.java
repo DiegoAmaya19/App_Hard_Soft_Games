@@ -92,8 +92,7 @@ public class OrderController {
     }
 
     @GetMapping("/status/{status}")
-    public ResponseEntity<List<OrderResponse>> gerOrderByStatus(@PathVariable String status)
-    {
+    public ResponseEntity<List<OrderResponse>> gerOrderByStatus(@PathVariable String status) {
 
         return ResponseEntity.ok(orderService.readOrderByStatus(status));
 

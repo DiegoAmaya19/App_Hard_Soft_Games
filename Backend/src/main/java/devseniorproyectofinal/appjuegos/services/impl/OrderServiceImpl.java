@@ -122,14 +122,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> readOrderByUserId(Long idUser) {
 
         return orderRepository.findByUserIdUser(idUser).stream()
-                .map(t -> {
-                    try {
-                        return orderMapper.toResponse(t);
-                    } catch (Exception e) {
-                        e.getMessage();
-                        return null;
-                    }
-                })
+                .map(orderMapper::toResponse)
                 .toList();
     }
 
@@ -138,14 +131,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> readOrderByUserName(String nameUser) {
 
         return orderRepository.findByUserUsernameContaining(nameUser).stream()
-                .map(t -> {
-                    try {
-                        return orderMapper.toResponse(t);
-                    } catch (Exception e) {
-                        e.getMessage();
-                        return null;
-                    }
-                })
+                .map(orderMapper::toResponse)
                 .toList();
 
     }
@@ -156,29 +142,16 @@ public class OrderServiceImpl implements OrderService {
 
         return orderRepository
                 .findByDateOrderBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString())).stream()
-                .map(t -> {
-                    try {
-                        return orderMapper.toResponse(t);
-                    } catch (Exception e) {
-                        e.getMessage();
-                        return null;
-                    }
-                })
+                .map(orderMapper::toResponse)
                 .toList();
+
     }
 
     @Override
     public List<OrderResponse> readOrderByStatus(String status) {
 
         return orderRepository.findByStatus(OrderStatusEnum.valueOf(status)).stream()
-                .map(t -> {
-                    try {
-                        return orderMapper.toResponse(t);
-                    } catch (Exception e) {
-                        e.getMessage();
-                        return null;
-                    }
-                })
+                .map(orderMapper::toResponse)
                 .toList();
 
     }

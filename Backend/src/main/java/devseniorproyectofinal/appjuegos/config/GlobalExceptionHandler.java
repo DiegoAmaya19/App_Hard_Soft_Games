@@ -1,0 +1,66 @@
+package devseniorproyectofinal.appjuegos.config;
+
+import java.net.URI;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@ControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ProblemDetail handleIllegalArgumentException(IllegalArgumentException ex) {
+
+        log.info("Se capturo la excepcion {}", ex.getClass().getName());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Errores en la validacion de los datos");
+
+        // Es un estandar cuando se tiene un link que redirige hacia
+        // la vaidacion o informacion util para resover este error
+        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setTitle("Validacion de datos no validos");
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(NullPointerException.class)
+    public ProblemDetail handlerNullPointerException(NullPointerException ex) {
+
+        log.info("Se capturo la excepcion {}", ex.getClass().getName());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Se recibe un valor nulo en algun punto");
+
+        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setTitle("Validacion de datos nulos");
+
+        return problemDetail;
+
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ProblemDetail handlerNoResourceFoundException(NoResourceFoundException ex) {
+
+        log.info("Se capturo la excepcion {}", ex.getClass().getName());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND,
+                "Valor nulo en la peticion o controller");
+
+        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setTitle("Validacion de datos nulos desde controller");
+
+        return problemDetail;
+
+    }
+
+}
