@@ -32,7 +32,7 @@ GET http://localhost:8080/api/users/view/username/MarcoOlivo
 GET http://localhost:8080/api/users/view/type/USER
 
 ###
-GET http://localhost:8080/api/users/view/name/Juan Jose
+GET http://localhost:8080/api/users/view/name/Maria Camila
 
 ###
 GET http://localhost:8080/api/users/view/lastname/Martinez Suarez
@@ -44,26 +44,26 @@ GET http://localhost:8080/api/users/view/email/marcoxon@gmail.com
 GET http://localhost:8080/api/users/view/city/Bogota
 
 ###
-GET http://localhost:8080/api/users/view/name-containing/Jo
+GET http://localhost:8080/api/users/view/name-containing/Mar
 
 ###
 GET http://localhost:8080/api/users/count
 
 ###
-PUT http://localhost:8080/api/users/update/5
+PUT http://localhost:8080/api/users/update/11
 Content-Type: application/json
 
 {
-    "username": "JuanGerrero",
-    "password": "juanw4343fdf",
+    "username": "CamilaMontero",
+    "password": "mmontero63.",
     "idTypeUser": 2,
     "userDetailsRequestDTO": {
-        "name": "Juan Alejandro",
-        "lastName": "Gerrero Mora",
-        "email": "juangerr@gmail.com",
-        "address": "Avenida 87 # 44 - 11",
-        "phone": "3215869781",
-        "city": "Manizalez"
+        "name": "Maria Camila",
+        "lastName": "Montero Lara",
+        "email": "mmontero@gmail.com",
+        "address": "Avenida 12 # 42 - 41",
+        "phone": "3214567677",
+        "city": "Bogota"
     }
 }
 
