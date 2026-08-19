@@ -3,16 +3,16 @@ POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-    "username": "HumbertoTorres",
-    "password": "humber3343",
+    "username": "CarlosTorres",
+    "password": "ctorre3343",
     "idTypeUser": 1,
     "userDetailsRequestDTO":{
-        "name": "Humberto",
-        "lastName": "Torres",
-        "email": "humbertorr@gmail.com",
-        "address": "Cra 22 # 57 - 99",
-        "phone": "3422435690",
-        "city": "Bogota"
+        "name": "Carlos",
+        "lastName": "Torres Cavin",
+        "email": "ctorres@gmail.com",
+        "address": "Cra 52 # 22 - 100",
+        "phone": "3215848956",
+        "city": "Cucuta"
     }
 }
 
@@ -50,20 +50,20 @@ GET http://localhost:8080/api/users/view/name-containing/Mar
 GET http://localhost:8080/api/users/count
 
 ###
-PUT http://localhost:8080/api/users/update/11
+PUT http://localhost:8080/api/users/update/4
 Content-Type: application/json
 
 {
-    "username": "CamilaMontero",
-    "password": "mmontero63.",
+    "username": "JessiLopez",
+    "password": "Jesss232",
     "idTypeUser": 2,
     "userDetailsRequestDTO": {
-        "name": "Maria Camila",
-        "lastName": "Montero Lara",
-        "email": "mmontero@gmail.com",
-        "address": "Avenida 12 # 42 - 41",
-        "phone": "3214567677",
-        "city": "Bogota"
+        "name": "Jessi",
+        "lastName": "Lopez Garzon",
+        "email": "jlopez@gmail.com",
+        "address": "Avenida 77 # 15 - 68",
+        "phone": "3214578447",
+        "city": "Pasto"
     }
 }
 

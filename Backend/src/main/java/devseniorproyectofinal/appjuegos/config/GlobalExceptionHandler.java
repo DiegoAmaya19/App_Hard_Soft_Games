@@ -21,7 +21,7 @@ public class GlobalExceptionHandler {
 
         var problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST,
-                "Errores en la validacion de los datos");
+                "Errores en la validacion de los datos"+ex.getMessage());
 
         // Es un estandar cuando se tiene un link que redirige hacia
         // la vaidacion o informacion util para resover este error
@@ -58,6 +58,22 @@ public class GlobalExceptionHandler {
 
         problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
         problemDetail.setTitle("Validacion de datos nulos desde controller");
+
+        return problemDetail;
+
+    }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ProblemDetail handlerRuntimeException(RuntimeException ex) {
+
+        log.info("Se capturo la excepcion {}", ex.getClass().getName());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Valor no encontrado");
+
+        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setTitle("La validacion de datos no encontro el valor de referencia");
 
         return problemDetail;
 

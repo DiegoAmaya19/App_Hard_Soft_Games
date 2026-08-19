@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -68,10 +69,10 @@ public class OrderController {
 
     }
 
-    @GetMapping("/nameUser/{nameUser}")
-    public ResponseEntity<List<OrderResponse>> getOrderByContainingNameUser(@PathVariable String nameUser) {
+    @GetMapping("/name/{name}")
+    public ResponseEntity<List<OrderResponse>> getOrderByContainingNameUser(@PathVariable String name) {
 
-        return ResponseEntity.ok(orderService.readOrderByUserName(nameUser));
+        return ResponseEntity.ok(orderService.readOrderByName(name));
 
     }
 
@@ -92,10 +93,16 @@ public class OrderController {
     }
 
     @GetMapping("/status/{status}")
-    public ResponseEntity<List<OrderResponse>> gerOrderByStatus(@PathVariable String status) {
+    public ResponseEntity<List<OrderResponse>> getOrderByStatus(@PathVariable String status) {
 
         return ResponseEntity.ok(orderService.readOrderByStatus(status));
 
+    }
+
+    @PutMapping("updateStatusApproved/{id}")
+    public ResponseEntity<OrderResponse> updateStatusToApproved(@PathVariable Long id){
+
+        return ResponseEntity.ok(orderService.updateOrderStatusToApproved(id));
     }
 
 }

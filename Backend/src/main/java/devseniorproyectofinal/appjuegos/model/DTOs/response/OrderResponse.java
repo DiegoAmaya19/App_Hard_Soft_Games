@@ -8,9 +8,13 @@ public record OrderResponse (
 
     Long idOrder,
     
-    String nameUser,
+    String fullname,
     
-    Instant dateOrder,
+    Instant dateOrderCreated,
+
+    Instant dateOrderEndReview,
+
+    Instant dateOrderSent,
     
     String status,
     

@@ -1,7 +1,5 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -48,7 +46,6 @@ public class UserDetails {
     private String city;
 
     // Con carga pereza o espeando, se usa el mismo ID de arriba
-    @JsonIgnore
     @OneToOne(fetch = FetchType.LAZY)
     @MapsId
     @JoinColumn(name = "id_user")

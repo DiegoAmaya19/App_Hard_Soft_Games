@@ -41,7 +41,7 @@ public class OrderServiceImpl implements OrderService {
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado")));
 
         // Seteamos la fecha de creación de la orden
-        entity.setDateOrder(Instant.now());
+        entity.setDateOrderCreated(Instant.now());
 
         // Para cada detalle de la orden, verificamos que el producto exista en la base
         // de datos, si no existe lanzamos una excepción
@@ -121,6 +121,10 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     public List<OrderResponse> readOrderByUserId(Long idUser) {
 
+        if (orderRepository.findByUserIdUser(idUser).isEmpty()) {
+            throw new RuntimeException("Este usuario no tiene ordenes registradas");
+        }
+
         return orderRepository.findByUserIdUser(idUser).stream()
                 .map(orderMapper::toResponse)
                 .toList();
@@ -128,9 +132,13 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional
-    public List<OrderResponse> readOrderByUserName(String nameUser) {
+    public List<OrderResponse> readOrderByName(String nameUser) {
 
-        return orderRepository.findByUserUsernameContaining(nameUser).stream()
+        if (orderRepository.findByUserNameOrLastName(nameUser).isEmpty()) {
+            throw new RuntimeException();
+        }
+
+        return orderRepository.findByUserNameOrLastName(nameUser).stream()
                 .map(orderMapper::toResponse)
                 .toList();
 
@@ -141,18 +149,71 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByDateRange(Instant startDate, Instant endDate) {
 
         return orderRepository
-                .findByDateOrderBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString())).stream()
+                .findByDateOrderCreatedBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .stream()
                 .map(orderMapper::toResponse)
                 .toList();
 
     }
 
     @Override
+    @Transactional
+    public List<OrderResponse> getOrdersByDateEndReviewRange(Instant startDate, Instant endDate) {
+
+        return orderRepository
+                .findByDateOrderEndReviewBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .stream()
+                .map(orderMapper::toResponse)
+                .toList();
+
+    }
+
+    @Override
+    @Transactional
+    public List<OrderResponse> getOrdersByDateSentRange(Instant startDate, Instant endDate) {
+
+        return orderRepository
+                .findByDateOrderSentBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .stream()
+                .map(orderMapper::toResponse)
+                .toList();
+
+    }
+
+    @Override
+    @Transactional
     public List<OrderResponse> readOrderByStatus(String status) {
+
+        // Ya existe una excepcion global para un argumento no valido
 
         return orderRepository.findByStatus(OrderStatusEnum.valueOf(status)).stream()
                 .map(orderMapper::toResponse)
                 .toList();
+
+    }
+
+    @Override
+    @Transactional
+    public OrderResponse updateOrderStatusToApproved(Long id) {
+
+        // Verificamos y obtenemos la order por id
+        var entity = orderRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("El id de la orden no existe en la BD"));
+
+        if (entity.getStatus() == OrderStatusEnum.CREADA || entity.getStatus() == OrderStatusEnum.APROBADA) {
+
+            entity.setStatus(OrderStatusEnum.APROBADA);
+
+            entity.setDateOrderEndReview(Instant.now());
+
+            return orderMapper.toResponse(orderRepository.save(entity));
+
+        } else {
+
+            throw new IllegalArgumentException(
+                    "Esta orden no se puede editar, ya se encuentra " + entity.getStatus().toString());
+
+        }
 
     }
 

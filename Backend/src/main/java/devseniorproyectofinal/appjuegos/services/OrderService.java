@@ -21,12 +21,19 @@ public interface OrderService {
     List<OrderResponse> readOrderByUserId(Long idUser);
 
     // Metodo de Read for UserName
-    List<OrderResponse> readOrderByUserName(String nameUser);
+    List<OrderResponse> readOrderByName(String nameUser);
 
     // Metodo de Read for dateOrder
     List<OrderResponse> getOrdersByDateRange(Instant startDate, Instant endDate);
 
+    List<OrderResponse> getOrdersByDateEndReviewRange(Instant startDate, Instant endDate);
+
+    List<OrderResponse> getOrdersByDateSentRange(Instant startDate, Instant endDate);
+
     // Metodo de Read for status
     List<OrderResponse> readOrderByStatus(String status);
+
+    // Metodo de Update
+    OrderResponse updateOrderStatusToApproved(Long id);
 
 }

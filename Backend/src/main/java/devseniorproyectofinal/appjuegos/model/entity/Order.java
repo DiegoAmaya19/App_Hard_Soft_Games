@@ -42,8 +42,14 @@ public class Order {
     @JoinColumn(name = "id_user", nullable = false)
     private User user;
 
-    @Column(name = "date")
-    private Instant dateOrder;
+    @Column(name = "dateCreated")
+    private Instant dateOrderCreated;
+
+    @Column(name = "dateEndReview")
+    private Instant dateOrderEndReview;
+
+    @Column(name = "dateSent")
+    private Instant dateOrderSent;    
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
