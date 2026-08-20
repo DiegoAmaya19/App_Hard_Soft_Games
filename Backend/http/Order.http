@@ -3,14 +3,14 @@ POST http://localhost:8080/api/orders/register
 Content-Type: application/json
 
 {
-    "idUser": 1,
+    "idUser": 4,
     "orderDetailsRequestDTO": [
         {
             "idProduct": 4,
             "quantity": 4
         },
         {
-            "idProduct": 11,
+            "idProduct": 12,
             "quantity": 1
         }    
     ]
@@ -23,10 +23,10 @@ GET http://localhost:8080/api/orders/id/1
 GET http://localhost:8080/api/orders/all
 
 ###
-GET http://localhost:8080/api/orders/idUser/1
+GET http://localhost:8080/api/orders/idUser/4
 
 ###
-GET http://localhost:8080/api/orders/name/Jo
+GET http://localhost:8080/api/orders/name/Mar
 
 ###
 GET http://localhost:8080/api/orders/range?startDate=2026-08-10&endDate=2026-08-14

@@ -108,13 +108,9 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     public OrderResponse readOrderById(Long id) {
 
-        try {
-            return orderMapper.toResponse(orderRepository.findById(id)
-                    .orElseThrow(() -> new RuntimeException("Orden no encontrada")));
-        } catch (Exception e) {
-            e.getMessage();
-            return null;
-        }
+        return orderMapper.toResponse(orderRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Orden no encontrada")));
+
     }
 
     @Override

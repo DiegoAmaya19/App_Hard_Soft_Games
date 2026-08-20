@@ -36,4 +36,6 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     // Buscar orders por estatus
     List<Order> findByStatus(OrderStatusEnum status);
 
+    List<Order> findByOrderDetailsProductNameProductContaining(String nameProduct);
+
 }
