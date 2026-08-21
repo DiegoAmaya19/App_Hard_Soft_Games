@@ -33,7 +33,16 @@ public interface OrderService {
     // Metodo de Read for status
     List<OrderResponse> readOrderByStatus(String status);
 
-    // Metodo de Update
+    // Metodo de Read for NameProduct
+    List<OrderResponse> readOrderByNameProduct(String nameProduct);
+
+    // Metodo Cambio de estado a APROVADO
     OrderResponse updateOrderStatusToApproved(Long id);
+
+    // Metodo Cambio de estado a RECHAZADO
+    OrderResponse updateOrderStatusToRejected(Long id);
+
+    // Metodo Cambio de estado a ENVIADA
+    OrderResponse updateOrderStatusToSent(Long id);
 
 }

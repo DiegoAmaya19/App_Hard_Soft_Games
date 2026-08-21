@@ -141,7 +141,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional
+    @Transactional // TODO
     public List<OrderResponse> getOrdersByDateRange(Instant startDate, Instant endDate) {
 
         return orderRepository
@@ -153,7 +153,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional
+    @Transactional // TODO
     public List<OrderResponse> getOrdersByDateEndReviewRange(Instant startDate, Instant endDate) {
 
         return orderRepository
@@ -165,7 +165,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional
+    @Transactional // TODO
     public List<OrderResponse> getOrdersByDateSentRange(Instant startDate, Instant endDate) {
 
         return orderRepository
@@ -177,10 +177,12 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional
+    @Transactional // TODO
     public List<OrderResponse> readOrderByStatus(String status) {
 
-        // Ya existe una excepcion global para un argumento no valido
+        if (orderRepository.findByStatus(OrderStatusEnum.valueOf(status)).isEmpty()) {
+            throw new RuntimeException("Lista de ordenes vacia no coincide con valor " + status);
+        }
 
         return orderRepository.findByStatus(OrderStatusEnum.valueOf(status)).stream()
                 .map(orderMapper::toResponse)
@@ -196,7 +198,7 @@ public class OrderServiceImpl implements OrderService {
         var entity = orderRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("El id de la orden no existe en la BD"));
 
-        if (entity.getStatus() == OrderStatusEnum.CREADA || entity.getStatus() == OrderStatusEnum.APROBADA) {
+        if (entity.getStatus() == OrderStatusEnum.CREADA) {
 
             entity.setStatus(OrderStatusEnum.APROBADA);
 
@@ -210,6 +212,76 @@ public class OrderServiceImpl implements OrderService {
                     "Esta orden no se puede editar, ya se encuentra " + entity.getStatus().toString());
 
         }
+
+    }
+
+    @Override
+    @Transactional
+    public OrderResponse updateOrderStatusToRejected(Long id) {
+
+        // Vericamos y obtenemos la order por id
+        var entity = orderRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("El id de la orden no existe en la BD"));
+
+        if (entity.getStatus() == OrderStatusEnum.CREADA || entity.getStatus() == OrderStatusEnum.APROBADA) {
+
+            entity.setStatus(OrderStatusEnum.RECHAZADA);
+
+            entity.setDateOrderEndReview(Instant.now());
+
+            return orderMapper.toResponse(orderRepository.save(entity));
+
+        } else {
+
+            throw new IllegalArgumentException(
+                    "Esta orden no se puede editar, ya que se encuentra " + entity.getStatus().toString());
+
+        }
+
+    }
+
+    @Override
+    public OrderResponse updateOrderStatusToSent(Long id) {
+
+        // Vericamos y obtenemos la order por id
+        var entity = orderRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("El id de la orden no existe en la BD"));
+
+        if (entity.getStatus() == OrderStatusEnum.APROBADA) {
+
+            entity.setStatus(OrderStatusEnum.ENVIADA);
+
+            entity.setDateOrderEndReview(Instant.now());
+
+            return orderMapper.toResponse(orderRepository.save(entity));
+
+        } else if (entity.getStatus() == OrderStatusEnum.CREADA) {
+
+            throw new IllegalArgumentException(
+                    "Esta orden no se puede enviar porque aun no se revisa solo esta " + entity.getStatus().toString());
+        } else {
+
+            throw new IllegalArgumentException(
+                    "Esta orden no se puede editar, ya que se encuentra " + entity.getStatus().toString());
+
+        }
+
+    }
+
+    @Override
+    @Transactional
+    public List<OrderResponse> readOrderByNameProduct(String nameProduct) {
+
+        if (orderRepository.findByOrderDetailsProductNameProductContaining(nameProduct).isEmpty()) {
+
+            throw new RuntimeException("Nombre del producto sin relacion asociada");
+
+        }
+
+        return orderRepository.findByOrderDetailsProductNameProductContaining(nameProduct)
+                .stream()
+                .map(orderMapper::toResponse)
+                .toList();
 
     }
 

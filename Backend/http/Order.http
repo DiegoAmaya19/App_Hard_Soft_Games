@@ -3,14 +3,14 @@ POST http://localhost:8080/api/orders/register
 Content-Type: application/json
 
 {
-    "idUser": 4,
+    "idUser": 1,
     "orderDetailsRequestDTO": [
         {
-            "idProduct": 4,
-            "quantity": 4
+            "idProduct": 1,
+            "quantity": 2
         },
         {
-            "idProduct": 12,
+            "idProduct": 11,
             "quantity": 1
         }    
     ]
@@ -32,9 +32,16 @@ GET http://localhost:8080/api/orders/name/Mar
 GET http://localhost:8080/api/orders/range?startDate=2026-08-10&endDate=2026-08-14
 
 ###
-GET http://localhost:8080/api/orders/status/APROBADA
+GET http://localhost:8080/api/orders/status/DSD
+
+###
+GET http://localhost:8080/api/orders/nameProduct/Cloud
 
 ### Updates
 
 ###
-PUT http://localhost:8080/api/orders/updateStatusApproved/1
+PUT http://localhost:8080/api/orders/updateStatusApproved/2
+
+###
+PUT http://localhost:8080/api/orders/updateStatusRejected/2
+

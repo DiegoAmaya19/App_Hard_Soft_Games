@@ -99,10 +99,24 @@ public class OrderController {
 
     }
 
-    @PutMapping("updateStatusApproved/{id}")
-    public ResponseEntity<OrderResponse> updateStatusToApproved(@PathVariable Long id){
+    @GetMapping("/nameProduct/{nameProduct}")
+    public ResponseEntity<List<OrderResponse>> getOrderByNameProduct(@PathVariable String nameProduct) {
+
+        return ResponseEntity.ok(orderService.readOrderByNameProduct(nameProduct));
+
+    }
+
+    @PutMapping("/updateStatusApproved/{id}")
+    public ResponseEntity<OrderResponse> updateStatusToApproved(@PathVariable Long id) {
 
         return ResponseEntity.ok(orderService.updateOrderStatusToApproved(id));
+    }
+
+    @PutMapping("/updateStatusRejected/{id}")
+    public ResponseEntity<OrderResponse> updateStatusToRejected(@PathVariable Long id){
+
+        return ResponseEntity.ok(orderService.updateOrderStatusToRejected(id));
+
     }
 
 }
