@@ -2,15 +2,20 @@ package devseniorproyectofinal.appjuegos.services.impl;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.math.BigDecimal;
 
 import org.springframework.stereotype.Service;
 
+import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.OrderMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 import devseniorproyectofinal.appjuegos.model.entity.Order;
 import devseniorproyectofinal.appjuegos.model.entity.OrderDetails;
+import devseniorproyectofinal.appjuegos.model.entity.Product;
 import devseniorproyectofinal.appjuegos.model.enums.OrderStatusEnum;
 import devseniorproyectofinal.appjuegos.repository.OrderRepository;
 import devseniorproyectofinal.appjuegos.repository.ProductRepository;
@@ -38,27 +43,38 @@ public class OrderServiceImpl implements OrderService {
         // Verificamos que el usuario exista en la base de datos, si no existe lanzamos
         // una excepción
         entity.setUser(userRepository.findById(orderRequestDTO.idUser())
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado")));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado")));
 
         // Seteamos la fecha de creación de la orden
         entity.setDateOrderCreated(Instant.now());
 
-        // Para cada detalle de la orden, verificamos que el producto exista en la base
-        // de datos, si no existe lanzamos una excepción
-        orderRequestDTO.orderDetailsRequestDTO().stream()
+        // 1. Extraemos todos los IDs
+        Set<Long> productIds = orderRequestDTO.orderDetailsRequestDTO().stream()
+                .map(dto -> dto.idProduct())
+                .collect(Collectors.toSet());
+
+        // 2. Traemos todos los productos en UNA SOLA consulta SQL (WHERE id IN (...))
+        List<Product> products = productRepository.findAllById(productIds);
+
+        // 3. Validamos que estén todos
+        if (products.size() != productIds.size()) {
+            throw new ResourceNotFoundException("Uno o más productos no fueron encontrados");
+        }
+
+        // 4. Mapeamos a un Map para rápida búsqueda por ID
+        Map<Long, Product> productMap = products.stream()
+                .collect(Collectors.toMap(product -> product.getIdProduct(), p -> p));
+
+        // 5. Construimos los detalles
+        orderRequestDTO.orderDetailsRequestDTO()
                 .forEach(i -> {
-                    var product = productRepository.findById(i.idProduct()).orElseThrow(
-                            () -> new RuntimeException("Producto con id " + i.idProduct() + " no encontrado"));
-
-                    // Creamos el OrderDetails como entity para la entity Order
-                    OrderDetails orderDetail = new OrderDetails();
-
-                    orderDetail.setOrder(entity);
-                    orderDetail.setProduct(product);
-                    orderDetail.setQuantity(i.quantity());
-
-                    entity.addOrderDetail(orderDetail);
-
+                    Product product = productMap.get(i.idProduct());
+                    entity.addOrderDetail(
+                            OrderDetails.builder()
+                                    .order(entity)
+                                    .product(product)
+                                    .quantity(i.quantity())
+                                    .build());
                 });
 
         // Calculamos el total de la orden sumando el precio de cada producto por la
@@ -75,13 +91,7 @@ public class OrderServiceImpl implements OrderService {
 
         // Guardamos la orden en la base de datos y convertimos la entity a DTO para
         // devolverla al cliente
-
-        try {
-            return orderMapper.toResponse(orderRepository.save(entity));
-        } catch (Exception e) {
-            e.getMessage();
-            return null;
-        }
+        return orderMapper.toResponse(orderRepository.save(entity));
 
     }
 
@@ -91,16 +101,8 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> readAllOrders() {
 
         return orderRepository.findAll().stream()
-                .map(t -> {
-                    try {
-                        return orderMapper.toResponse(t);
-                    } catch (Exception e) {
-                        e.getMessage();
-                        return null;
-                    }
-                })
+                .map(orderMapper::toResponse)
                 .toList();
-
     }
 
     // Busqueda por ID Order
@@ -109,17 +111,13 @@ public class OrderServiceImpl implements OrderService {
     public OrderResponse readOrderById(Long id) {
 
         return orderMapper.toResponse(orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Orden no encontrada")));
+                .orElseThrow(() -> new NullPointerException("Orden no encontrada con el ID " + id)));
 
     }
 
     @Override
     @Transactional
     public List<OrderResponse> readOrderByUserId(Long idUser) {
-
-        if (orderRepository.findByUserIdUser(idUser).isEmpty()) {
-            throw new RuntimeException("Este usuario no tiene ordenes registradas");
-        }
 
         return orderRepository.findByUserIdUser(idUser).stream()
                 .map(orderMapper::toResponse)
@@ -128,20 +126,15 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional
-    public List<OrderResponse> readOrderByName(String nameUser) {
+    public List<OrderResponse> readOrderByName(String name) {
 
-        if (orderRepository.findByUserNameOrLastName(nameUser).isEmpty()) {
-            throw new RuntimeException();
-        }
-
-        return orderRepository.findByUserNameOrLastName(nameUser).stream()
+        return orderRepository.findByUserNameOrLastName(name).stream()
                 .map(orderMapper::toResponse)
                 .toList();
-
     }
 
     @Override
-    @Transactional // TODO
+    @Transactional // TODO revisar con el Frontend
     public List<OrderResponse> getOrdersByDateRange(Instant startDate, Instant endDate) {
 
         return orderRepository
@@ -153,7 +146,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional // TODO
+    @Transactional // TODO revisar con el Frontend
     public List<OrderResponse> getOrdersByDateEndReviewRange(Instant startDate, Instant endDate) {
 
         return orderRepository
@@ -165,7 +158,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional // TODO
+    @Transactional // TODO revisar con el Frontend
     public List<OrderResponse> getOrdersByDateSentRange(Instant startDate, Instant endDate) {
 
         return orderRepository
@@ -177,14 +170,18 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional // TODO
+    @Transactional
     public List<OrderResponse> readOrderByStatus(String status) {
 
-        if (orderRepository.findByStatus(OrderStatusEnum.valueOf(status)).isEmpty()) {
-            throw new RuntimeException("Lista de ordenes vacia no coincide con valor " + status);
+        OrderStatusEnum statusEnum;
+
+        try {
+            statusEnum = OrderStatusEnum.valueOf(status);
+        } catch (IllegalArgumentException | NullPointerException e) {
+            throw new IllegalArgumentException("Valor no válido: " + status);
         }
 
-        return orderRepository.findByStatus(OrderStatusEnum.valueOf(status)).stream()
+        return orderRepository.findByStatus(statusEnum).stream()
                 .map(orderMapper::toResponse)
                 .toList();
 
@@ -258,7 +255,8 @@ public class OrderServiceImpl implements OrderService {
         } else if (entity.getStatus() == OrderStatusEnum.CREADA) {
 
             throw new IllegalArgumentException(
-                    "Esta orden no se puede enviar porque aun no se revisa solo esta " + entity.getStatus().toString());
+                    "Esta orden no se puede enviar porque aun no se revisa, solo esta "
+                            + entity.getStatus().toString());
         } else {
 
             throw new IllegalArgumentException(

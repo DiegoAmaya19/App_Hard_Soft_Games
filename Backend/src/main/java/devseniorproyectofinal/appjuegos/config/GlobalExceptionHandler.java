@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -38,13 +39,12 @@ public class GlobalExceptionHandler {
 
         var problemDetail = ProblemDetail.forStatusAndDetail(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "Se recibe un valor nulo en algun punto");
+                "Valor Null " + ex.getMessage());
 
         problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
         problemDetail.setTitle("Validacion de datos nulos");
 
         return problemDetail;
-
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
@@ -77,6 +77,21 @@ public class GlobalExceptionHandler {
 
         return problemDetail;
 
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ProblemDetail handlerResourceNotFoundException(ResourceNotFoundException ex) {
+
+        log.info("Se capturo la excepcion {}", ex.getClass().getName());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Valor no encontrado, " + ex.getMessage());
+
+        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setTitle("La validacion de datos no encontro el valor de referencia");
+
+        return problemDetail;
     }
 
 }

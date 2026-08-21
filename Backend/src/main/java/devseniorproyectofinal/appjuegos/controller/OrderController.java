@@ -119,4 +119,10 @@ public class OrderController {
 
     }
 
+    @PutMapping("/updateStatusSent/{id}")
+    public ResponseEntity<OrderResponse> updateStatusToSent(@PathVariable Long id){
+
+        return ResponseEntity.ok(orderService.updateOrderStatusToSent(id));
+
+    }
 }
