@@ -193,7 +193,7 @@ public class OrderServiceImpl implements OrderService {
 
         // Verificamos y obtenemos la order por id
         var entity = orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("El id de la orden no existe en la BD"));
+                .orElseThrow(() -> new ResourceNotFoundException("El id de la orden no existe en la BD"));
 
         if (entity.getStatus() == OrderStatusEnum.CREADA) {
 
@@ -218,7 +218,7 @@ public class OrderServiceImpl implements OrderService {
 
         // Vericamos y obtenemos la order por id
         var entity = orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("El id de la orden no existe en la BD"));
+                .orElseThrow(() -> new ResourceNotFoundException("El id de la orden no existe en la BD"));
 
         if (entity.getStatus() == OrderStatusEnum.CREADA || entity.getStatus() == OrderStatusEnum.APROBADA) {
 
@@ -242,7 +242,7 @@ public class OrderServiceImpl implements OrderService {
 
         // Vericamos y obtenemos la order por id
         var entity = orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("El id de la orden no existe en la BD"));
+                .orElseThrow(() -> new ResourceNotFoundException("El id de la orden no existe en la BD"));
 
         if (entity.getStatus() == OrderStatusEnum.APROBADA) {
 
@@ -269,12 +269,6 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional
     public List<OrderResponse> readOrderByNameProduct(String nameProduct) {
-
-        if (orderRepository.findByOrderDetailsProductNameProductContaining(nameProduct).isEmpty()) {
-
-            throw new RuntimeException("Nombre del producto sin relacion asociada");
-
-        }
 
         return orderRepository.findByOrderDetailsProductNameProductContaining(nameProduct)
                 .stream()
