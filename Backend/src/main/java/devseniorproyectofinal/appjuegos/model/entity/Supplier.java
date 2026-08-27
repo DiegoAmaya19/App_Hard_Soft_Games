@@ -12,12 +12,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@NoArgsConstructor
-@AllArgsConstructor
+@Entity
 @Getter
 @Setter
 @Builder
-@Entity
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "supplier")
 public class Supplier {
 
@@ -27,6 +27,9 @@ public class Supplier {
 
     @Column(name = "nit")
     private String nit;
+
+    @Column(name = "type_product")
+    private String typeProduct;
 
     @Column(name = "company")
     private String company;

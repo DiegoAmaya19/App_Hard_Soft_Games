@@ -3,21 +3,21 @@ POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-    "username": "JuanJose",
-    "password": "juanjose211",
+    "username": "CarlosTorres",
+    "password": "ctorre3343",
     "idTypeUser": 1,
     "userDetailsRequestDTO":{
-        "name": "Juan Jose",
-        "lastName": "Martinez Sanchez",
-        "email": "jujose@gmail.com",
-        "address": "Cra 21 # 54 - 55",
-        "phone": "3213374832",
-        "city": "Paris"
+        "name": "Carlos",
+        "lastName": "Torres Cavin",
+        "email": "ctorres@gmail.com",
+        "address": "Cra 52 # 22 - 100",
+        "phone": "3215848956",
+        "city": "Cucuta"
     }
 }
 
 ###
-GET http://localhost:8080/api/users/view/4
+GET http://localhost:8080/api/users/view/5
 
 ###
 GET http://localhost:8080/api/users/view/users
@@ -32,7 +32,7 @@ GET http://localhost:8080/api/users/view/username/MarcoOlivo
 GET http://localhost:8080/api/users/view/type/USER
 
 ###
-GET http://localhost:8080/api/users/view/name/Juan Jose
+GET http://localhost:8080/api/users/view/name/Maria Camila
 
 ###
 GET http://localhost:8080/api/users/view/lastname/Martinez Suarez
@@ -44,24 +44,26 @@ GET http://localhost:8080/api/users/view/email/marcoxon@gmail.com
 GET http://localhost:8080/api/users/view/city/Bogota
 
 ###
-GET http://localhost:8080/api/users/view/name-containing/Jo
+GET http://localhost:8080/api/users/view/name-containing/Mar
 
+###
 GET http://localhost:8080/api/users/count
 
 ###
-PUT http://localhost:8080/api/users/update/16
+PUT http://localhost:8080/api/users/update/4
 Content-Type: application/json
+
 {
-    "username": "LauraSofia",
-    "password": "laurasofiakey16",
+    "username": "JessiLopez",
+    "password": "Jesss232",
     "idTypeUser": 2,
     "userDetailsRequestDTO": {
-        "name": "Laura Sofia",
-        "lastName": "Gaitan Vargas",
-        "email": "laurasgaitan@gmail.com",
-        "address": "Avenida 19 # 100 - 30",
-        "phone": "3001234567",
-        "city": "Pereira"
+        "name": "Jessi",
+        "lastName": "Lopez Garzon",
+        "email": "jlopez@gmail.com",
+        "address": "Avenida 77 # 15 - 68",
+        "phone": "3214578447",
+        "city": "Pasto"
     }
 }
 

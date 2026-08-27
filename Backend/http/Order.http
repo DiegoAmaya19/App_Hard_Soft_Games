@@ -1,0 +1,48 @@
+###
+POST http://localhost:8080/api/orders/register
+Content-Type: application/json
+
+{
+    "idUser": 3,
+    "orderDetailsRequestDTO": [
+        {
+            "idProduct": 1,
+            "quantity": 15
+        },
+        {
+            "idProduct": 6,
+            "quantity": 10
+        } 
+    ]
+}
+
+###
+GET http://localhost:8080/api/orders/all
+
+###
+GET http://localhost:8080/api/orders/id/3
+
+###
+GET http://localhost:8080/api/orders/idUser/1
+
+###
+GET http://localhost:8080/api/orders/name/A
+
+###
+GET http://localhost:8080/api/orders/range?startDate=2026-08-20&endDate=2026-08-22
+
+###
+GET http://localhost:8080/api/orders/status/CREADA
+###
+GET http://localhost:8080/api/orders/nameProduct/Cloud
+
+### Updates
+
+###
+PUT http://localhost:8080/api/orders/updateStatusApproved/4
+
+###
+PUT http://localhost:8080/api/orders/updateStatusRejected/2
+
+###
+PUT http://localhost:8080/api/orders/updateStatusSent/4
