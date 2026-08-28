@@ -1,5 +1,7 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,7 +31,7 @@ public class Supplier {
     private String nit;
 
     @Column(name = "type_product")
-    private String typeProduct;
+    private List<CategoryProduct> typeProduct;
 
     @Column(name = "company")
     private String company;
@@ -39,4 +41,5 @@ public class Supplier {
 
     @Column(name = "phone_contact")
     private String phoneContact;
+
 }
