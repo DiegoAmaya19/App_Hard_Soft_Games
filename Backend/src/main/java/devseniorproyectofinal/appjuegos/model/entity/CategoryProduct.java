@@ -34,8 +34,4 @@ public class CategoryProduct {
     @Column(name = "description_category_product")
     private String descriptionCategoryProduct;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_supplier", nullable = false)
-    private Supplier supplier;
-
 }

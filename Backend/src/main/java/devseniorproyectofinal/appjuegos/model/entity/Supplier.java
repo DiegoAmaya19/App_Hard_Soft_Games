@@ -3,13 +3,14 @@ package devseniorproyectofinal.appjuegos.model.entity;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -34,7 +35,12 @@ public class Supplier {
     private String nit;
 
     @Builder.Default
-    @OneToMany(mappedBy = "supplier", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ManyToMany
+    @JoinTable(
+            name = "supplier_category_product", // Nombre de la tabla intermedia que creará JPA
+            joinColumns = @JoinColumn(name = "supplier_id"), // FK hacia Supplier
+            inverseJoinColumns = @JoinColumn(name = "category_product_id") // FK hacia CategoryProduct
+    )
     private List<CategoryProduct> categoryProducts = new ArrayList<>();
 
     @Column(name = "company")
@@ -45,10 +51,5 @@ public class Supplier {
 
     @Column(name = "phone_contact")
     private String phoneContact;
-
-    public void addCategoryProduct(CategoryProduct categoryProduct) {
-        categoryProducts.add(categoryProduct);
-        categoryProduct.setSupplier(this);
-    }
 
 }

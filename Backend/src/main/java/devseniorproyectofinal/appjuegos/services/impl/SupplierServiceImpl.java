@@ -8,6 +8,8 @@ import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.SupplierMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.SupplierRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.SupplierResponseDTO;
+import devseniorproyectofinal.appjuegos.model.entity.CategoryProduct;
+import devseniorproyectofinal.appjuegos.model.entity.Supplier;
 import devseniorproyectofinal.appjuegos.repository.CategoryProductRepository;
 import devseniorproyectofinal.appjuegos.repository.SupplierRepository;
 import devseniorproyectofinal.appjuegos.services.SupplierService;
@@ -22,20 +24,31 @@ public class SupplierServiceImpl implements SupplierService {
     private final SupplierRepository supplierRepository;
 
     @Override
-    public SupplierResponseDTO createSupplier(SupplierRequestDTO supplierResquest) {
+    public SupplierResponseDTO createSupplier(SupplierRequestDTO supplierRequest) {
 
-        var entity = supplierMapper.toEntity(supplierResquest);
+        // 1. Obtener la lista de IDs solicitados
+        List<Long> categoryIds = supplierRequest.idCategoryProducts();
 
-        supplierResquest.idCategoryProducts()
-                .stream()
-                .forEach(i -> {
+        // 2. Buscar todas las categorías existentes en la BD de una sola consulta
+        List<CategoryProduct> categories = categoryProductRepository.findAllById(categoryIds);
 
-                    entity.addCategoryProduct(categoryProductRepository.findById(i)
-                            .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada")));
+        // 3. Validar si faltó alguna categoría por encontrar
+        if (categories.size() != categoryIds.size()) {
+            throw new ResourceNotFoundException("Una o más categorías no fueron encontradas en la base de datos");
+        }
 
-                });
+        // 4. Mapear DTO a Entidad Supplier
+        Supplier supplier = supplierMapper.toEntity(supplierRequest);
 
-        return supplierMapper.toResponseDTO(supplierRepository.save(entity));
+        // 5. Asignar las categorías encontradas al Supplier
+        supplier.setCategoryProducts(categories);
+
+        // 6. Guardar el proveedor (JPA insertará en 'supplier' y en la tabla intermedia
+        // 'supplier_category_product')
+        Supplier savedSupplier = supplierRepository.save(supplier);
+
+        // 7. Retornar el DTO de respuesta
+        return supplierMapper.toResponseDTO(savedSupplier);
 
     }
 
@@ -70,25 +83,26 @@ public class SupplierServiceImpl implements SupplierService {
     @Override
     public SupplierResponseDTO update(Long id, SupplierRequestDTO supplierRequets) {
 
-        var entity = supplierRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada"));
+        // var entity = supplierRepository.findById(id)
+        // .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada"));
 
-        entity.setNit(supplierRequets.nit());
+        // entity.setNit(supplierRequets.nit());
 
-        supplierRequets.idCategoryProducts()
-                .stream()
-                .forEach(i -> {
+        // supplierRequets.idCategoryProducts()
+        // .stream()
+        // .forEach(i -> {
 
-                    entity.addCategoryProduct(categoryProductRepository.findById(i)
-                            .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada")));
+        // entity.addCategoryProduct(categoryProductRepository.findById(i)
+        // .orElseThrow(() -> new ResourceNotFoundException("Categoria no
+        // encontrada")));
 
-                });
+        // });
 
-        entity.setContact(supplierRequets.contact());
+        // entity.setContact(supplierRequets.contact());
 
-        entity.setPhoneContact(supplierRequets.phoneContact());
+        // entity.setPhoneContact(supplierRequets.phoneContact());
 
-        return supplierMapper.toResponseDTO(supplierRepository.save(entity));
+        return null;
 
     }
 
