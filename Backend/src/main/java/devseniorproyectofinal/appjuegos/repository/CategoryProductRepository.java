@@ -7,5 +7,5 @@ import devseniorproyectofinal.appjuegos.model.entity.CategoryProduct;
 
 @Repository
 public interface CategoryProductRepository extends JpaRepository<CategoryProduct, Long> {
-
+    
 }

@@ -16,11 +16,10 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class CategoryProductController {
 
-
     private final CategoryProductService categoryProductService;
-    
+
     @PostMapping("/create")
-    public ResponseEntity<CategoryProductResponseDTO> createCategoryProduct(@RequestBody CategoryProductRequestDTO categoryProduct){
+    public ResponseEntity<CategoryProductResponseDTO> createCategoryProduct(@RequestBody CategoryProductRequestDTO categoryProduct) {
 
         var newCategoryProduct = categoryProductService.createCategoryProduct(categoryProduct);
 

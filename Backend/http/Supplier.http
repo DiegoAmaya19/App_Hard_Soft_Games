@@ -1,0 +1,36 @@
+###
+POST http://localhost:8080/api/supplier/create
+Content-Type: application/json
+
+{
+    "nit": "877652434-1",
+    "idCategoryProducts": [
+        1
+    ],
+    "company": "Pesas sas",
+    "contact": "Alejandro Martinez",
+    "phoneContact": "3214567837"
+}
+
+###
+GET http://localhost:8080/api/supplier/id/2
+
+###
+GET http://localhost:8080/api/supplier/company/Flo
+
+###
+GET http://localhost:8080/api/supplier/all
+
+###
+PUT http://localhost:8080/api/supplier/update/1
+Content-Type: application/json
+
+{
+    "nit": "987354233-1",
+    "idCategoryProducts": [
+        1
+    ],
+    "company": "Tingue sas",
+    "contact": "Juan Torres",
+    "phoneContact": "3215433487"
+}

@@ -1,0 +1,8 @@
+###
+POST http://localhost:8080/api/categoryproduct/create
+Content-Type: application/json
+
+{
+    "nameCategoryProduct": "Computadores y Portátiles",
+    "descriptionCategoryProduct": "Equipos de escritorio, laptops corporativas, portátiles gaming y computadores All-in-One."
+}
