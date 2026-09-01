@@ -13,6 +13,7 @@ import devseniorproyectofinal.appjuegos.model.entity.Supplier;
 import devseniorproyectofinal.appjuegos.repository.CategoryProductRepository;
 import devseniorproyectofinal.appjuegos.repository.SupplierRepository;
 import devseniorproyectofinal.appjuegos.services.SupplierService;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 
 @Service
@@ -24,6 +25,7 @@ public class SupplierServiceImpl implements SupplierService {
     private final SupplierRepository supplierRepository;
 
     @Override
+    @Transactional
     public SupplierResponseDTO createSupplier(SupplierRequestDTO supplierRequest) {
 
         // 1. Obtener la lista de IDs solicitados
@@ -53,6 +55,7 @@ public class SupplierServiceImpl implements SupplierService {
     }
 
     @Override
+    @Transactional
     public SupplierResponseDTO readById(Long id) {
 
         return supplierMapper.toResponseDTO(supplierRepository.findById(id)
@@ -61,6 +64,7 @@ public class SupplierServiceImpl implements SupplierService {
     }
 
     @Override
+    @Transactional
     public List<SupplierResponseDTO> readByCompany(String company) {
 
         return supplierRepository.findByCompanyContaining(company)
@@ -71,51 +75,72 @@ public class SupplierServiceImpl implements SupplierService {
     }
 
     @Override
+    @Transactional
     public List<SupplierResponseDTO> readAll() {
-
+        
         return supplierRepository.findAll()
-                .stream()
-                .map(supplierMapper::toResponseDTO)
-                .toList();
-
+        .stream()
+        .map(supplierMapper::toResponseDTO)
+        .toList();
+        
+    }
+    
+    @Override
+    @Transactional
+    public Long countSuppliers() {
+        
+        return supplierRepository.count();
+    
     }
 
     @Override
-    public SupplierResponseDTO update(Long id, SupplierRequestDTO supplierRequets) {
+    @Transactional
+    public SupplierResponseDTO update(Long id, SupplierRequestDTO supplierRequest) {
 
-        // var entity = supplierRepository.findById(id)
-        // .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada"));
+        var entity = supplierRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada"));
 
-        // entity.setNit(supplierRequets.nit());
+                entity.setNit(supplierRequest.nit());
+                
+                List<Long> categoryIds = supplierRequest.idCategoryProducts();
+                
+                List<CategoryProduct> categories = categoryProductRepository.findAllById(categoryIds);
+                
+                // Validar si faltó alguna categoría por encontrar
+                if (categories.size() != categoryIds.size()) {
+                    throw new ResourceNotFoundException("Una o más categorías no fueron encontradas en la base de datos");
+                }
+                
+        entity.setCategoryProducts(categories);
 
-        // supplierRequets.idCategoryProducts()
-        // .stream()
-        // .forEach(i -> {
+        entity.setCompany(supplierRequest.company());
 
-        // entity.addCategoryProduct(categoryProductRepository.findById(i)
-        // .orElseThrow(() -> new ResourceNotFoundException("Categoria no
-        // encontrada")));
+        entity.setContact(supplierRequest.contact());
 
-        // });
+        entity.setPhoneContact(supplierRequest.phoneContact());
 
-        // entity.setContact(supplierRequets.contact());
+        var entitySave = supplierRepository.save(entity);
 
-        // entity.setPhoneContact(supplierRequets.phoneContact());
-
-        return null;
+        return supplierMapper.toResponseDTO(entitySave);
 
     }
-
+    
     @Override
+    @Transactional
+    public List<SupplierResponseDTO> readByCategory(String nameProduct) {
+        
+        return supplierRepository.findByCategoryProductsNameCategoryProductContaining(nameProduct).stream()
+        .map(supplierMapper::toResponseDTO)
+        .toList();
+        
+    }
+    
+    @Override
+    @Transactional
     public void delete(Long id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
-    }
 
-    @Override
-    public Long countUsers() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'countUsers'");
-    }
+        supplierRepository.deleteById(id);
 
+    }
+    
 }

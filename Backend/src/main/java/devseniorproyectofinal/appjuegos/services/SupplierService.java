@@ -19,13 +19,16 @@ public interface SupplierService {
     // Metodo de Raad All
     List<SupplierResponseDTO> readAll();
 
+    // Metodo de Count
+    Long countSuppliers();
+
+    // Metodo de Read for CategoryProduct
+    List<SupplierResponseDTO> readByCategory(String nameProduct);
+
     // Metodo for Update
     SupplierResponseDTO update(Long id, SupplierRequestDTO supplierRequets);
 
     // Metodo de Delete
     void delete(Long id);
-
-    // Metodo de Count
-    Long countUsers();
 
 }

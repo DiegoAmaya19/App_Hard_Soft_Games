@@ -3,6 +3,7 @@ package devseniorproyectofinal.appjuegos.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -51,10 +52,31 @@ public class SupplierController {
 
     }
 
+    @GetMapping("count")
+    public ResponseEntity<Long> countSuppliers(){
+        
+        return ResponseEntity.ok(supplierService.countSuppliers());
+
+    }
+
+    @GetMapping("/namecategory/{nameCategory}")
+    public ResponseEntity<List<SupplierResponseDTO>> readByNameCategory(@PathVariable String nameCategory){
+        
+        return ResponseEntity.ok(supplierService.readByCategory(nameCategory));
+
+    }
+
     @PutMapping("/update/{id}")
     public ResponseEntity<SupplierResponseDTO> update(@PathVariable Long id, @RequestBody SupplierRequestDTO supllSupplierRequestDTO) {
 
         return ResponseEntity.ok(supplierService.update(id, supllSupplierRequestDTO));
+
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable Long id){
+
+        supplierService.delete(id);
 
     }
 
