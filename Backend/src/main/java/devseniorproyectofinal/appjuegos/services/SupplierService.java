@@ -31,4 +31,6 @@ public interface SupplierService {
     // Metodo de Delete
     void delete(Long id);
 
+    List<Long> IdsCategories();
+
 }

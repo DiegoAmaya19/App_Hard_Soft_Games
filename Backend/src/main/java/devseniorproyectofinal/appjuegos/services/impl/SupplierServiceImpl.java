@@ -1,5 +1,6 @@
 package devseniorproyectofinal.appjuegos.services.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -23,6 +24,7 @@ public class SupplierServiceImpl implements SupplierService {
     private final SupplierMapper supplierMapper;
     private final CategoryProductRepository categoryProductRepository;
     private final SupplierRepository supplierRepository;
+    private final CategoryProduct categoryProduct;
 
     @Override
     @Transactional
@@ -77,20 +79,20 @@ public class SupplierServiceImpl implements SupplierService {
     @Override
     @Transactional
     public List<SupplierResponseDTO> readAll() {
-        
+
         return supplierRepository.findAll()
-        .stream()
-        .map(supplierMapper::toResponseDTO)
-        .toList();
-        
+                .stream()
+                .map(supplierMapper::toResponseDTO)
+                .toList();
+
     }
-    
+
     @Override
     @Transactional
     public Long countSuppliers() {
-        
+
         return supplierRepository.count();
-    
+
     }
 
     @Override
@@ -100,17 +102,17 @@ public class SupplierServiceImpl implements SupplierService {
         var entity = supplierRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada"));
 
-                entity.setNit(supplierRequest.nit());
-                
-                List<Long> categoryIds = supplierRequest.idCategoryProducts();
-                
-                List<CategoryProduct> categories = categoryProductRepository.findAllById(categoryIds);
-                
-                // Validar si faltó alguna categoría por encontrar
-                if (categories.size() != categoryIds.size()) {
-                    throw new ResourceNotFoundException("Una o más categorías no fueron encontradas en la base de datos");
-                }
-                
+        entity.setNit(supplierRequest.nit());
+
+        List<Long> categoryIds = supplierRequest.idCategoryProducts();
+
+        List<CategoryProduct> categories = categoryProductRepository.findAllById(categoryIds);
+
+        // Validar si faltó alguna categoría por encontrar
+        if (categories.size() != categoryIds.size()) {
+            throw new ResourceNotFoundException("Una o más categorías no fueron encontradas en la base de datos");
+        }
+
         entity.setCategoryProducts(categories);
 
         entity.setCompany(supplierRequest.company());
@@ -124,17 +126,17 @@ public class SupplierServiceImpl implements SupplierService {
         return supplierMapper.toResponseDTO(entitySave);
 
     }
-    
+
     @Override
     @Transactional
     public List<SupplierResponseDTO> readByCategory(String nameProduct) {
-        
+
         return supplierRepository.findByCategoryProductsNameCategoryProductContaining(nameProduct).stream()
-        .map(supplierMapper::toResponseDTO)
-        .toList();
-        
+                .map(supplierMapper::toResponseDTO)
+                .toList();
+
     }
-    
+
     @Override
     @Transactional
     public void delete(Long id) {
@@ -142,5 +144,16 @@ public class SupplierServiceImpl implements SupplierService {
         supplierRepository.deleteById(id);
 
     }
-    
+
+    @Override
+    public List<Long> IdsCategories() {
+
+        return supplierRepository.findAll().stream()
+                .flatMap(supplier -> supplier.getCategoryProducts().stream())
+                .filter(category -> category != null)
+                .map(category -> category.getIdCategoryProduct())
+                .distinct()
+                .toList();
+    }
+
 }
