@@ -1,13 +1,17 @@
 package devseniorproyectofinal.appjuegos.config;
 
 import java.net.URI;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import devseniorproyectofinal.appjuegos.exceptions.CategoryInUseException;
 import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 
@@ -92,6 +96,18 @@ public class GlobalExceptionHandler {
         problemDetail.setTitle("La validacion de datos no encontro el valor de referencia");
 
         return problemDetail;
+    }
+
+    @ExceptionHandler(CategoryInUseException.class)
+    public ResponseEntity<Map<String, String>> handleCategoryInUse(CategoryInUseException ex) {
+
+        log.info("Se capturo la excepcion {}", ex.getClass().getName());
+
+        Map<String, String> response = new HashMap<>();
+        response.put("error", "Conflicto de integridad");
+        response.put("message", ex.getMessage());
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
 
 }

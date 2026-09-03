@@ -3,8 +3,8 @@ POST http://localhost:8080/api/categoryproduct/create
 Content-Type: application/json
 
 {
-    "nameCategoryProduct": "Sillas y Muebles Setup",
-    "descriptionCategoryProduct": "Sillas ergonómicas, sillas gamer, escritorios ajustables y soportes de monitores."
+    "nameCategoryProduct": "Para eliminar",
+    "descriptionCategoryProduct": "Para eliminar descri"
 }
 
 ###
@@ -24,3 +24,6 @@ Content-Type: application/json
     "nameCategoryProduct": "Accesorios y Perifericos",
     "descriptionCategoryProduct": "Teclados, mouses, diademas, cámaras web y tapetes de escritorio."
 }
+
+###
+DELETE http://localhost:8080/api/categoryproduct/delete/38

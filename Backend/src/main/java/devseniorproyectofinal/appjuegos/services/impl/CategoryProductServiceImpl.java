@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import devseniorproyectofinal.appjuegos.exceptions.CategoryInUseException;
 import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.CategoryProductMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.CategoryProductRequestDTO;
@@ -85,7 +86,7 @@ public class CategoryProductServiceImpl implements CategoryProductService {
         var listaIds = supplierService.IdsCategories();
 
         if (listaIds.contains(id)) {
-            throw new RuntimeException("El id no se puede eliminar porque esta en uso");
+            throw new CategoryInUseException("El id no se puede eliminar porque esta en uso");
         } else {
             categoryProductRepository.deleteById(id);
         }
