@@ -1,0 +1,34 @@
+package devseniorproyectofinal.appjuegos.model.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Table(name = "category_product")
+public class CategoryProduct {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idCategoryProduct;
+
+    @Column(name = "name_category_product")
+    private String nameCategoryProduct;
+
+    @Column(name = "description_category_product")
+    private String descriptionCategoryProduct;
+
+}
