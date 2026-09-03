@@ -10,6 +10,7 @@ import devseniorproyectofinal.appjuegos.model.DTOs.request.CategoryProductReques
 import devseniorproyectofinal.appjuegos.model.DTOs.response.CategoryProductResponseDTO;
 import devseniorproyectofinal.appjuegos.repository.CategoryProductRepository;
 import devseniorproyectofinal.appjuegos.services.CategoryProductService;
+import devseniorproyectofinal.appjuegos.services.SupplierService;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 
@@ -19,6 +20,7 @@ public class CategoryProductServiceImpl implements CategoryProductService {
 
     private final CategoryProductMapper categoryProductMapper;
     private final CategoryProductRepository categoryProductRepository;
+    private final SupplierService supplierService;
 
     @Override
     @Transactional
@@ -42,9 +44,20 @@ public class CategoryProductServiceImpl implements CategoryProductService {
 
     @Override
     @Transactional
+    public CategoryProductResponseDTO readCategoryProductById(Long id) {
+
+        var entity = categoryProductRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada"));
+
+        return categoryProductMapper.toResponse(entity);
+
+    }
+
+    @Override
+    @Transactional
     public List<CategoryProductResponseDTO> readOrderByName(String nameCategory) {
 
-        return categoryProductRepository.findByNameCategoryProductContaining(nameCategory).stream()
+        return categoryProductRepository.findByNameCategoryProductContainingIgnoreCase(nameCategory).stream()
                 .map(categoryProductMapper::toResponse)
                 .toList();
 
@@ -68,8 +81,14 @@ public class CategoryProductServiceImpl implements CategoryProductService {
     @Override
     @Transactional
     public void delete(Long id) {
-        
-        
+
+        var listaIds = supplierService.IdsCategories();
+
+        if (listaIds.contains(id)) {
+            throw new RuntimeException("El id no se puede eliminar porque esta en uso");
+        } else {
+            categoryProductRepository.deleteById(id);
+        }
 
     }
 

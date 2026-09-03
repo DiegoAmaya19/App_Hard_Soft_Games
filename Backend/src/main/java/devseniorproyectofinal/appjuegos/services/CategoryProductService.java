@@ -13,6 +13,9 @@ public interface CategoryProductService {
     // Metodo de Read All
     List<CategoryProductResponseDTO> readAllCategoryProduct();
 
+    // Metodo de Read for Id
+    CategoryProductResponseDTO readCategoryProductById(Long id);
+
     // Metodo de Read for UserName
     List<CategoryProductResponseDTO> readOrderByName(String nameCategory);
 

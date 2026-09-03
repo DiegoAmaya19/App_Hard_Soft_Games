@@ -3,6 +3,24 @@ POST http://localhost:8080/api/categoryproduct/create
 Content-Type: application/json
 
 {
-    "nameCategoryProduct": "Accesorios",
-    "descriptionCategoryProduct": "Complementan los escritorios para mejor comodidad"
+    "nameCategoryProduct": "Sillas y Muebles Setup",
+    "descriptionCategoryProduct": "Sillas ergonómicas, sillas gamer, escritorios ajustables y soportes de monitores."
+}
+
+###
+GET http://localhost:8080/api/categoryproduct/all
+
+###
+GET http://localhost:8080/api/categoryproduct/id/1
+
+###
+GET http://localhost:8080/api/categoryproduct/namecategory/ACCE
+
+###
+PUT http://localhost:8080/api/categoryproduct/update/2
+Content-Type: application/json
+
+{
+    "nameCategoryProduct": "Accesorios y Perifericos",
+    "descriptionCategoryProduct": "Teclados, mouses, diademas, cámaras web y tapetes de escritorio."
 }

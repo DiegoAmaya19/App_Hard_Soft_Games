@@ -22,7 +22,7 @@ GET http://localhost:8080/api/supplier/company/Flo
 GET http://localhost:8080/api/supplier/all
 
 ###
-GET http://localhost:8080/api/supplier/count
+GET http://localhost:8080/api/supplier/count    
 
 ###
 GET http://localhost:8080/api/supplier/namecategory/Compu

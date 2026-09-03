@@ -10,6 +10,6 @@ import devseniorproyectofinal.appjuegos.model.entity.CategoryProduct;
 @Repository
 public interface CategoryProductRepository extends JpaRepository<CategoryProduct, Long> {
     
-    List<CategoryProduct> findByNameCategoryProductContaining(String name);
+    List<CategoryProduct> findByNameCategoryProductContainingIgnoreCase(String name);
 
 }

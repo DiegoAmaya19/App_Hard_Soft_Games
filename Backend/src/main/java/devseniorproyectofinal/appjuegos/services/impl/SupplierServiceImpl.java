@@ -1,6 +1,5 @@
 package devseniorproyectofinal.appjuegos.services.impl;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -24,7 +23,6 @@ public class SupplierServiceImpl implements SupplierService {
     private final SupplierMapper supplierMapper;
     private final CategoryProductRepository categoryProductRepository;
     private final SupplierRepository supplierRepository;
-    private final CategoryProduct categoryProduct;
 
     @Override
     @Transactional
