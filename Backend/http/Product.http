@@ -3,54 +3,54 @@ POST http://localhost:8080/api/products/register
 Content-Type: application/json
 
 {
-    "nameProduct": "Licencia McAfe 23 V",
-    "idTypeProduct": 1,
-    "stock": 20,
+    "nameProduct": "Lenovo ThinkPad 3014",
+    "idCategoryProduct": 1,
+    "stock": 5,
     "productDetailsRequestDTO": {
-      "description": "Clave de activación digital McAfe 23V",
-      "price": 40000,
-      "reference": "MC-23V"
+      "description": "Portatil Marca Lenovo, procesador Intel Core i 5 13th, Grafica Intel G23, 8 Gb RAM",
+      "price": 3800000,
+      "reference": "LV-4548"
     }
 }
 
 ###
-GET http://localhost:8080/api/products/view/2
+GET http://localhost:8080/api/products/all
 
 ###
-GET http://localhost:8080/api/products/view/name/Computador HP 4533TX
+GET http://localhost:8080/api/products/name/Computador HP 4533TX
 
 ###
-GET http://localhost:8080/api/products/view/name/containing/Computador
+GET http://localhost:8080/api/products/name/containing/Computador
 
 ###
-GET http://localhost:8080/api/products/view/type/Hardware
+GET http://localhost:8080/api/products/categoryproduct/computadores
 
 ###
-GET http://localhost:8080/api/products/view/price/4000000.09
+GET http://localhost:8080/api/products/price/4000000.09
 
 ###
-GET http://localhost:8080/api/products/view/stock/10
+GET http://localhost:8080/api/products/reference/LV-4548
 
 ###
-GET http://localhost:8080/api/products/view/stock/asc
+GET http://localhost:8080/api/products/stock/10
 
 ###
-GET http://localhost:8080/api/products/view/all
+GET http://localhost:8080/api/products/stock/asc
 
 ###
-PUT http://localhost:8080/api/products/update/11
+PUT http://localhost:8080/api/products/update/14
 Content-Type: application/json
 
 {
-    "nameProduct": "Licencia Windows 11 Home",
-    "idTypeProduct": 1,
-    "stock": 876,
+    "nameProduct": "Licencia McAfee 23 V",
+    "idCategoryProduct": 2,
+    "stock": 20,
     "productDetailsRequestDTO": {
-      "description": "Clave de activación digital Windows 11 Home 32 bits",
-      "price": 110000.00,
-      "reference": "MS-W11H-OEM"
+      "description": "Clave de activación digital McAfee 23V",
+      "price": 40000.00,
+      "reference": "MC-23V"
     }
-}
+  }
 
 ###
-DELETE http://localhost:8080/api/products/delete/11
+DELETE http://localhost:8080/api/products/delete/00294e63-4ecc-4781-b19e-7cba12b2a2cc

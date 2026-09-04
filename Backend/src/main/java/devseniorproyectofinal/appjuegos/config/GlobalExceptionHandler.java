@@ -89,11 +89,14 @@ public class GlobalExceptionHandler {
         log.info("Se capturo la excepcion {}", ex.getClass().getName());
 
         var problemDetail = ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST,
+                HttpStatus.NOT_FOUND,
                 "Valor no encontrado, " + ex.getMessage());
 
         problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
         problemDetail.setTitle("La validacion de datos no encontro el valor de referencia");
+        problemDetail.setProperty("resourceName", ex.getResourceName());
+        problemDetail.setProperty("fieldName", ex.getFieldName());
+        problemDetail.setProperty("fieldValue", ex.getFieldValue());
 
         return problemDetail;
     }

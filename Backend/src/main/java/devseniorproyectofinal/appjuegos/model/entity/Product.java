@@ -1,5 +1,7 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
+import java.util.UUID;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,6 +18,18 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.AccessLevel;
+
+/**
+ * Entidad de producto que representa un producto en la base de datos.
+ * @param idProduct Identificador único del producto.
+ * @param uuid Identificador único universal del producto.
+ * @param nameProduct Nombre del producto.
+ * @param categoryProduct Categoría a la que pertenece el producto.
+ * @param stock Cantidad de stock disponible del producto.
+ * @param productDetails Detalles adicionales del producto.
+ * Product
+ */
 
 @Entity
 @Getter
@@ -28,14 +42,21 @@ public class Product {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE)
+    @Column(updatable = false)
     private Long idProduct;
 
-    @Column(name = "name_product")
+    @Builder.Default
+    @Column(name = "uuid", unique = true, updatable = true, nullable = false)
+    //@Setter(AccessLevel.NONE)
+    private UUID uuid = UUID.randomUUID();
+
+    @Column(name = "name_product", length = 70, nullable = false)
     private String nameProduct;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_type_product")
-    private TypeProduct typeProduct;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_category_product")
+    private CategoryProduct categoryProduct;
 
     @Column(name = "stock")
     private int stock;
