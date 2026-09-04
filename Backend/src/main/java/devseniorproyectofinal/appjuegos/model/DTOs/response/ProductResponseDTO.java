@@ -6,7 +6,7 @@ public record ProductResponseDTO(
 
     UUID uuid,
 
-    String name,
+    String nameProduct,
 
     String categoryProduct,
     

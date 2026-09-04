@@ -1,6 +1,7 @@
 package devseniorproyectofinal.appjuegos.services.impl;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -8,7 +9,6 @@ import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.ProductMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
-import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import devseniorproyectofinal.appjuegos.repository.CategoryProductRepository;
 import devseniorproyectofinal.appjuegos.repository.ProductRepository;
 import devseniorproyectofinal.appjuegos.services.ProductService;
@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
  * @author Diego Amaya
  * @version 1.0
  * @since 2026-03-09
- * ProductServiceImpl
+ *        ProductServiceImpl
  */
 
 @Service
@@ -34,19 +34,16 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public ProductResponseDTO createProduct(ProductRequestDTO productRequestDTO) {
 
-        var entity = productMapper.toEntity(productRequestDTO);
+        var productEntity = productMapper.toEntity(productRequestDTO);
 
         var categoryProduct = categoryProductRepository.findById(productRequestDTO.idCategoryProduct())
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria de producto no encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("CategoryProduct", "id", productRequestDTO.idCategoryProduct()));
 
-        var productDetails = entity.getProductDetails();
+        productEntity.getProductDetails().setProduct(productEntity);
 
-        productDetails.setProduct(entity);
+        productEntity.setCategoryProduct(categoryProduct);
 
-        entity.setCategoryProduct(categoryProduct);
-        entity.setProductDetails(productDetails);
-
-        var entitySaved = productRepository.save(entity);
+        var entitySaved = productRepository.save(productEntity);
 
         return productMapper.toResponseDTO(entitySaved);
 
@@ -65,6 +62,16 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
+    public ProductResponseDTO readProductByUuid(String uuid){
+        
+        var entity = productRepository.findByUuid(UUID.fromString(uuid))
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "uuid", uuid));
+
+        return productMapper.toResponseDTO(entity);
+    }
+
+    @Override
+    @Transactional
     public ProductResponseDTO readProductByName(String name) {
 
         var entity = productRepository.findByNameProduct(name)
@@ -78,7 +85,7 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public List<ProductResponseDTO> readProductByNameContaining(String name) {
 
-        var entities = productRepository.findByNameProductContaining(name);
+        var entities = productRepository.findByNameProductContainingOrderByNameProductAsc(name);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -88,9 +95,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public List<ProductResponseDTO> readProductByTypeProduct(TypeProductEnum typeProduct) {
+    public List<ProductResponseDTO> readProductByNameCategoryProduct(String typeProduct) {
 
-        var entities = productRepository.findByTypeProductTypeProduct(typeProduct);
+        var entities = productRepository.findByCategoryProductNameCategoryProduct(typeProduct);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -115,13 +122,21 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
+    public ProductResponseDTO readProductByReference(String reference) {
+        
+        return productRepository.findByProductDetailsReference(reference)
+                .map(productMapper::toResponseDTO)
+                .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con la referencia: " + reference));
+    }
+
+    @Override
     @Transactional
     public List<ProductResponseDTO> readProductByStock(int stock) {
 
         var entities = productRepository.findByStockGreater(stock);
 
         if (entities.isEmpty()) {
-            throw new RuntimeException("Product not found");
+            throw new ResourceNotFoundException("Productos no encontrado con stock mayor a: " + stock);
         }
 
         return entities.stream()

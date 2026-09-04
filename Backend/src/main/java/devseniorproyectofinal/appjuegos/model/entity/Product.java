@@ -46,10 +46,10 @@ public class Product {
     @Column(updatable = false)
     private Long idProduct;
 
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "uuid", nullable = false, unique = true, updatable = false)
+    @Builder.Default
+    @Column(name = "uuid", unique = true, updatable = false)
     @Setter(AccessLevel.NONE)
-    private UUID uuid;
+    private UUID uuid = UUID.randomUUID();
 
     @Column(name = "name_product", length = 70, nullable = false)
     private String nameProduct;

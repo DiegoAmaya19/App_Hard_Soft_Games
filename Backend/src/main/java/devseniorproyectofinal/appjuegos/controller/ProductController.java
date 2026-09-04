@@ -1,5 +1,6 @@
 package devseniorproyectofinal.appjuegos.controller;
 
+import java.net.URI;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -11,10 +12,10 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
-import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
 import devseniorproyectofinal.appjuegos.services.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -29,13 +30,29 @@ public class ProductController {
     // Metodo para la creacion de un producto C -> Create
     @PostMapping("/register")
     public ResponseEntity<ProductResponseDTO> registerProduct(@Valid @RequestBody ProductRequestDTO productRequestDTO) {
-        return ResponseEntity.ok(productService.createProduct(productRequestDTO));
+
+        var productResponseDTO = productService.createProduct(productRequestDTO);
+
+        URI location = MvcUriComponentsBuilder
+                .fromMethodCall(
+                        MvcUriComponentsBuilder.on(ProductController.class)
+                                .productReadByUuid(productResponseDTO.uuid().toString()))
+                .build()
+                .toUri();
+
+        return ResponseEntity.created(location).body(productResponseDTO);
     }
 
     // Metodo para la lectura de datos del Product R -> Read for ID
     @GetMapping("view/{id}")
     public ResponseEntity<ProductResponseDTO> productReadById(@PathVariable Long id) {
         return ResponseEntity.ok(productService.readProductById(id));
+    }
+
+    // Metodo para la lectura de datos del Product R -> Read for UUID
+    @GetMapping("view/uuid/{uuid}")
+    public ResponseEntity<ProductResponseDTO> productReadByUuid(@PathVariable String uuid) {
+        return ResponseEntity.ok(productService.readProductByUuid(uuid));
     }
 
     // Metodo para la lectura de datos del Product R -> Read for Name
@@ -55,19 +72,19 @@ public class ProductController {
     }
 
     // Metodo para la lectura de datos del product R -> Read for Type
-    @GetMapping("view/type/{type}")
-    public ResponseEntity<List<ProductResponseDTO>> productReadByType(@PathVariable String type) {
+    // @GetMapping("view/type/{type}")
+    // public ResponseEntity<List<ProductResponseDTO>> productReadByType(@PathVariable String type) {
 
-        var typeEnum = TypeProductEnum.valueOf(type.toUpperCase());
+    //     var typeEnum = TypeProductEnum.valueOf(type.toUpperCase());
 
-        var products = productService.readProductByTypeProduct(typeEnum);
-        if (products.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
+    //     var products = productService.readProductByTypeProduct(typeEnum);
+    //     if (products.isEmpty()) {
+    //         return ResponseEntity.noContent().build();
+    //     }
 
-        return ResponseEntity.ok(products);
+    //     return ResponseEntity.ok(products);
 
-    }
+    // }
 
     // Metodo para la lectura de datos del product R -> Read for Price
     @GetMapping("view/price/{price}")
@@ -97,7 +114,8 @@ public class ProductController {
 
     }
 
-    // Metodo para la lectura de datos del product R -> Read for Stock orden Ascendente
+    // Metodo para la lectura de datos del product R -> Read for Stock orden
+    // Ascendente
     @GetMapping("view/stock/asc")
     public ResponseEntity<List<ProductResponseDTO>> productReadByStockAsc() {
 
