@@ -55,7 +55,7 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponseDTO readProductById(Long id) {
 
         var entity = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "id", id));
 
         return productMapper.toResponseDTO(entity);
 
@@ -88,7 +88,7 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponseDTO readProductByName(String name) {
 
         var entity = productRepository.findByNameProduct(name)
-                .orElseThrow(() -> new RuntimeException("Product not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "name", name));
 
         return productMapper.toResponseDTO(entity);
 
@@ -125,7 +125,7 @@ public class ProductServiceImpl implements ProductService {
         var entities = productRepository.findByProductDetailsPriceGreaterThanEqual(price);
 
         if (entities.isEmpty()) {
-            throw new RuntimeException("Product not found");
+            throw new ResourceNotFoundException("Product", "price", price);
         }
 
         return entities.stream()
@@ -140,7 +140,7 @@ public class ProductServiceImpl implements ProductService {
         return productRepository.findByProductDetailsReference(reference)
                 .map(productMapper::toResponseDTO)
                 .orElseThrow(
-                        () -> new ResourceNotFoundException("Producto no encontrado con la referencia: " + reference));
+                        () -> new ResourceNotFoundException("Product", "reference", reference));
     }
 
     @Override
@@ -150,7 +150,7 @@ public class ProductServiceImpl implements ProductService {
         var entities = productRepository.findByStockGreater(stock);
 
         if (entities.isEmpty()) {
-            throw new ResourceNotFoundException("Productos no encontrado con stock mayor a: " + stock);
+            throw new ResourceNotFoundException("Product", "stock", stock);
         }
 
         return entities.stream()
