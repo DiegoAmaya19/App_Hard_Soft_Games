@@ -13,7 +13,8 @@ public interface ProductMapper {
     
     // Maper para devolver una entidad de un request
     @Mapping(target = "idProduct", ignore = true)
-    @Mapping(target = "typeProduct.idTypeProduct", source = "idTypeProduct")
+    @Mapping(target = "uuid", ignore = true)
+    @Mapping(target = "categoryProduct", ignore = true)
     @Mapping(target = "productDetails", source = "productDetailsRequestDTO")
     @Mapping(target = "productDetails.idProduct", ignore = true)
     @Mapping(target = "productDetails.product", ignore = true)
@@ -21,7 +22,7 @@ public interface ProductMapper {
 
     // Mapea para devolver un response
     @Mapping(target = "name", source = "nameProduct")
-    @Mapping(target = "typeProduct", source = "typeProduct.typeProduct")
+    @Mapping(target = "categoryProduct", source = "categoryProduct.nameCategoryProduct")
     @Mapping(target = "description", source = "productDetails.description")
     @Mapping(target = "price", source = "productDetails.price")
     @Mapping(target = "reference", source = "productDetails.reference")

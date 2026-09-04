@@ -4,15 +4,23 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.ProductMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
 import devseniorproyectofinal.appjuegos.model.enums.TypeProductEnum;
+import devseniorproyectofinal.appjuegos.repository.CategoryProductRepository;
 import devseniorproyectofinal.appjuegos.repository.ProductRepository;
-import devseniorproyectofinal.appjuegos.repository.TypeProductRepository;
 import devseniorproyectofinal.appjuegos.services.ProductService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+
+/**
+ * @author Diego Amaya
+ * @version 1.0
+ * @since 2026-03-09
+ * ProductServiceImpl
+ */
 
 @Service
 @RequiredArgsConstructor
@@ -20,7 +28,7 @@ public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;
     private final ProductMapper productMapper;
-    private final TypeProductRepository typeProductRepository;
+    private final CategoryProductRepository categoryProductRepository;
 
     @Override
     @Transactional
@@ -28,14 +36,14 @@ public class ProductServiceImpl implements ProductService {
 
         var entity = productMapper.toEntity(productRequestDTO);
 
-        var typeProduct = typeProductRepository.findById(productRequestDTO.idTypeProduct())
-                .orElseThrow(() -> new RuntimeException("Type Product not found"));
+        var categoryProduct = categoryProductRepository.findById(productRequestDTO.idCategoryProduct())
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria de producto no encontrada"));
 
         var productDetails = entity.getProductDetails();
 
         productDetails.setProduct(entity);
 
-        entity.setTypeProduct(typeProduct);
+        entity.setCategoryProduct(categoryProduct);
         entity.setProductDetails(productDetails);
 
         var entitySaved = productRepository.save(entity);
@@ -125,13 +133,13 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional
     public List<ProductResponseDTO> readProductByStockAsc() {
-        
+
         var entities = productRepository.findAllByOrderByStockAsc();
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
                 .toList();
-                
+
     }
 
     @Override
@@ -155,10 +163,10 @@ public class ProductServiceImpl implements ProductService {
 
         entity.setNameProduct(productRequestDTO.nameProduct());
 
-        var typeProduct = typeProductRepository.findById(productRequestDTO.idTypeProduct())
-                .orElseThrow(() -> new RuntimeException("Type Product not found for update"));
-                
-        entity.setTypeProduct(typeProduct);
+        var categoryProduct = categoryProductRepository.findById(productRequestDTO.idCategoryProduct())
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria de producto no encontrada"));
+
+        entity.setCategoryProduct(categoryProduct);
         entity.setStock(productRequestDTO.stock());
         entity.getProductDetails().setDescription(productRequestDTO.productDetailsRequestDTO().description());
         entity.getProductDetails().setPrice(productRequestDTO.productDetailsRequestDTO().price());

@@ -1,10 +1,14 @@
 package devseniorproyectofinal.appjuegos.model.DTOs.response;
 
+import java.util.UUID;
+
 public record ProductResponseDTO(
+
+    UUID uuid,
 
     String name,
 
-    String typeProduct,
+    String categoryProduct,
     
     String description,
 

@@ -8,7 +8,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
-public record ProductDetailsResquestDTO(
+public record ProductDetailsRequestDTO(
 
     @NotBlank(message = "La descripción del producto es obligatoria")
     @Pattern(regexp = "^[\\p{L}a-zA-Z1-9 ]{2,100}$")
