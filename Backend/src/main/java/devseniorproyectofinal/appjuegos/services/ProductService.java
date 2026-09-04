@@ -16,6 +16,9 @@ public interface ProductService {
     // Metodo de Read for for UUID
     ProductResponseDTO readProductByUuid(String uuid);
 
+    // Metodo de Read All
+    Iterable<ProductResponseDTO> readAllProducts();
+
     // Metodo de Read for name
     ProductResponseDTO readProductByName(String name);
 
@@ -23,7 +26,7 @@ public interface ProductService {
     List<ProductResponseDTO> readProductByNameContaining(String name);
 
     // Metodo de Read for type product
-    List<ProductResponseDTO> readProductByNameCategoryProduct(String typeProduct);
+    List<ProductResponseDTO> readProductByNameCategoryProduct(String categoryProduct);
 
     // Metodo de Read for price
     List<ProductResponseDTO> readProductByPrice(double price);
@@ -36,12 +39,9 @@ public interface ProductService {
     // Metodo de Read All for products
     List<ProductResponseDTO> readProductByStockAsc();
 
-    // Metodo de Read All
-    Iterable<ProductResponseDTO> readAllProducts();
-
     // Metodo de Update
     ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO);
 
-    void deleteProduct(Long id);
+    void deleteProduct(String uuid);
 
 }

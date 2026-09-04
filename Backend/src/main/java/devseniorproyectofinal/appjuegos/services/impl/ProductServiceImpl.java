@@ -37,7 +37,8 @@ public class ProductServiceImpl implements ProductService {
         var productEntity = productMapper.toEntity(productRequestDTO);
 
         var categoryProduct = categoryProductRepository.findById(productRequestDTO.idCategoryProduct())
-                .orElseThrow(() -> new ResourceNotFoundException("CategoryProduct", "id", productRequestDTO.idCategoryProduct()));
+                .orElseThrow(() -> new ResourceNotFoundException("CategoryProduct", "id",
+                        productRequestDTO.idCategoryProduct()));
 
         productEntity.getProductDetails().setProduct(productEntity);
 
@@ -62,12 +63,24 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public ProductResponseDTO readProductByUuid(String uuid){
-        
+    public ProductResponseDTO readProductByUuid(String uuid) {
+
         var entity = productRepository.findByUuid(UUID.fromString(uuid))
                 .orElseThrow(() -> new ResourceNotFoundException("Product", "uuid", uuid));
 
         return productMapper.toResponseDTO(entity);
+    }
+
+    @Override
+    @Transactional
+    public Iterable<ProductResponseDTO> readAllProducts() {
+
+        var entities = productRepository.findAllByOrderByStockAsc();
+
+        return entities.stream()
+                .map(productMapper::toResponseDTO)
+                .toList();
+
     }
 
     @Override
@@ -95,9 +108,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public List<ProductResponseDTO> readProductByNameCategoryProduct(String typeProduct) {
+    public List<ProductResponseDTO> readProductByNameCategoryProduct(String categoryProduct) {
 
-        var entities = productRepository.findByCategoryProductNameCategoryProduct(typeProduct);
+        var entities = productRepository.findByCategoryProductNameCategoryProductContainingIgnoreCase(categoryProduct);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -123,10 +136,11 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public ProductResponseDTO readProductByReference(String reference) {
-        
+
         return productRepository.findByProductDetailsReference(reference)
                 .map(productMapper::toResponseDTO)
-                .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con la referencia: " + reference));
+                .orElseThrow(
+                        () -> new ResourceNotFoundException("Producto no encontrado con la referencia: " + reference));
     }
 
     @Override
@@ -159,44 +173,37 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public Iterable<ProductResponseDTO> readAllProducts() {
-
-        var entities = productRepository.findAllByOrderByStockAsc();
-
-        return entities.stream()
-                .map(productMapper::toResponseDTO)
-                .toList();
-
-    }
-
-    @Override
-    @Transactional
     public ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO) {
 
-        var entity = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found for update"));
+        var productEntity = productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "id", id));
 
-        entity.setNameProduct(productRequestDTO.nameProduct());
+        productEntity.setNameProduct(productRequestDTO.nameProduct());
+
+        productEntity.setUuid(UUID.randomUUID());
 
         var categoryProduct = categoryProductRepository.findById(productRequestDTO.idCategoryProduct())
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria de producto no encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("CategoryProduct", "id",
+                        productRequestDTO.idCategoryProduct()));
 
-        entity.setCategoryProduct(categoryProduct);
-        entity.setStock(productRequestDTO.stock());
-        entity.getProductDetails().setDescription(productRequestDTO.productDetailsRequestDTO().description());
-        entity.getProductDetails().setPrice(productRequestDTO.productDetailsRequestDTO().price());
-        entity.getProductDetails().setReference(productRequestDTO.productDetailsRequestDTO().reference());
+        productEntity.setCategoryProduct(categoryProduct);
+        productEntity.setStock(productRequestDTO.stock());
+        productEntity.getProductDetails().setDescription(productRequestDTO.productDetailsRequestDTO().description());
+        productEntity.getProductDetails().setPrice(productRequestDTO.productDetailsRequestDTO().price());
+        productEntity.getProductDetails().setReference(productRequestDTO.productDetailsRequestDTO().reference());
 
-        var entityUpdated = productRepository.save(entity);
+        var updateEntity = productRepository.save(productEntity);
 
-        return productMapper.toResponseDTO(entityUpdated);
+        return productMapper.toResponseDTO(updateEntity);
 
     }
 
     @Override
     @Transactional
-    public void deleteProduct(Long id) {
-        productRepository.deleteById(id);
+    public void deleteProduct(String uuid) {
+
+        productRepository.deleteByUuid(UUID.fromString(uuid));
+
     }
 
 }

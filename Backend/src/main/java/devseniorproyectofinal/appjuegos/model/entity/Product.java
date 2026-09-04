@@ -47,8 +47,8 @@ public class Product {
     private Long idProduct;
 
     @Builder.Default
-    @Column(name = "uuid", unique = true, updatable = false)
-    @Setter(AccessLevel.NONE)
+    @Column(name = "uuid", unique = true, updatable = true, nullable = false)
+    //@Setter(AccessLevel.NONE)
     private UUID uuid = UUID.randomUUID();
 
     @Column(name = "name_product", length = 70, nullable = false)

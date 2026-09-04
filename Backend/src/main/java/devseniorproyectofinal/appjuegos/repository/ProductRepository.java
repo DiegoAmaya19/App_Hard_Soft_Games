@@ -27,7 +27,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findByNameProductContainingOrderByNameProductAsc(String nameProduct);
     
     // Buscar productos por tipo de producto
-    List<Product> findByCategoryProductNameCategoryProduct(String nameCategoryProduct);
+    List<Product> findByCategoryProductNameCategoryProductContainingIgnoreCase(String nameCategoryProduct);
     
     // Buscar productos por precio
     List<Product> findByProductDetailsPriceGreaterThanEqual(double price);
@@ -40,5 +40,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     // Buscar todos los productos por stock de manera ascendente
     List<Product> findAllByOrderByStockAsc();
+
+    // Metodo para la eliminar por UUID
+    void deleteByUuid(UUID uuid);
 
 }

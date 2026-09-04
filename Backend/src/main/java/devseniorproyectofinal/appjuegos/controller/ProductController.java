@@ -43,26 +43,26 @@ public class ProductController {
         return ResponseEntity.created(location).body(productResponseDTO);
     }
 
-    // Metodo para la lectura de datos del Product R -> Read for ID
-    @GetMapping("view/{id}")
-    public ResponseEntity<ProductResponseDTO> productReadById(@PathVariable Long id) {
-        return ResponseEntity.ok(productService.readProductById(id));
-    }
-
     // Metodo para la lectura de datos del Product R -> Read for UUID
-    @GetMapping("view/uuid/{uuid}")
+    @GetMapping("/uuid/{uuid}")
     public ResponseEntity<ProductResponseDTO> productReadByUuid(@PathVariable String uuid) {
         return ResponseEntity.ok(productService.readProductByUuid(uuid));
     }
 
+    // Metodo para la lectura de todos los productos R -> Read All
+    @GetMapping("/all")
+    public ResponseEntity<Iterable<ProductResponseDTO>> productReadAll() {
+        return ResponseEntity.ok(productService.readAllProducts());
+    }
+
     // Metodo para la lectura de datos del Product R -> Read for Name
-    @GetMapping("view/name/{name}")
+    @GetMapping("/name/{name}")
     public ResponseEntity<ProductResponseDTO> productReadByName(@PathVariable String name) {
         return ResponseEntity.ok(productService.readProductByName(name));
     }
 
     // Metodo para la lectura de datos del Product R -> Read for Name Containing
-    @GetMapping("view/name/containing/{name}")
+    @GetMapping("/name/containing/{name}")
     public ResponseEntity<List<ProductResponseDTO>> productReadByNameContaining(@PathVariable String name) {
         var products = productService.readProductByNameContaining(name);
         if (products.isEmpty()) {
@@ -71,23 +71,16 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
-    // Metodo para la lectura de datos del product R -> Read for Type
-    // @GetMapping("view/type/{type}")
-    // public ResponseEntity<List<ProductResponseDTO>> productReadByType(@PathVariable String type) {
+    // Metodo para la lectura de datos del product R -> Read for Category Product
+    @GetMapping("/categoryproduct/{categoryProduct}")
+    public ResponseEntity<List<ProductResponseDTO>> productReadByCategoryProduct(@PathVariable String categoryProduct) {
 
-    //     var typeEnum = TypeProductEnum.valueOf(type.toUpperCase());
+        return ResponseEntity.ok(productService.readProductByNameCategoryProduct(categoryProduct));
 
-    //     var products = productService.readProductByTypeProduct(typeEnum);
-    //     if (products.isEmpty()) {
-    //         return ResponseEntity.noContent().build();
-    //     }
-
-    //     return ResponseEntity.ok(products);
-
-    // }
+    }
 
     // Metodo para la lectura de datos del product R -> Read for Price
-    @GetMapping("view/price/{price}")
+    @GetMapping("/price/{price}")
     public ResponseEntity<List<ProductResponseDTO>> productReadByPrice(@PathVariable double price) {
 
         var products = productService.readProductByPrice(price);
@@ -100,8 +93,16 @@ public class ProductController {
 
     }
 
+    // Metodo para la lectura de datos del product R -> Read for Reference
+    @GetMapping("/reference/{reference}")
+    public ResponseEntity<ProductResponseDTO> productReadByReference(@PathVariable String reference) {
+
+        return ResponseEntity.ok(productService.readProductByReference(reference));
+
+    }
+
     // Metodo para la lectura de datos del product R -> Read for Stock
-    @GetMapping("view/stock/{stock}")
+    @GetMapping("/stock/{stock}")
     public ResponseEntity<List<ProductResponseDTO>> productReadByStock(@PathVariable int stock) {
 
         var products = productService.readProductByStock(stock);
@@ -116,7 +117,7 @@ public class ProductController {
 
     // Metodo para la lectura de datos del product R -> Read for Stock orden
     // Ascendente
-    @GetMapping("view/stock/asc")
+    @GetMapping("/stock/asc")
     public ResponseEntity<List<ProductResponseDTO>> productReadByStockAsc() {
 
         var products = productService.readProductByStockAsc();
@@ -129,14 +130,8 @@ public class ProductController {
 
     }
 
-    // Metodo para la lectura de todos los productos R -> Read All
-    @GetMapping("view/all")
-    public ResponseEntity<Iterable<ProductResponseDTO>> productReadAll() {
-        return ResponseEntity.ok(productService.readAllProducts());
-    }
-
     // Metodo para la actualizacion de un producto U -> Update
-    @PutMapping("update/{id}")
+    @PutMapping("/update/{id}")
     public ResponseEntity<ProductResponseDTO> productUpdate(@PathVariable Long id,
             @Valid @RequestBody ProductRequestDTO productRequestDTO) {
 
@@ -145,10 +140,13 @@ public class ProductController {
     }
 
     // Metodo para la eliminacion de un producto D -> Delete
-    @DeleteMapping("delete/{id}")
-    public ResponseEntity<Void> productDelete(@PathVariable Long id) {
-        productService.deleteProduct(id);
+    @DeleteMapping("/delete/{uuid}")
+    public ResponseEntity<Void> productDelete(@PathVariable String uuid) {
+
+        productService.deleteProduct(uuid);
+
         return ResponseEntity.noContent().build();
+
     }
 
 }
