@@ -83,7 +83,7 @@ public class CategoryProductServiceImpl implements CategoryProductService {
     @Transactional
     public void delete(Long id) {
 
-        var listaIds = supplierService.IdsCategories();
+        var listaIds = supplierService.idsCategories();
 
         if (listaIds.contains(id)) {
             throw new CategoryInUseException("El id no se puede eliminar porque esta en uso");

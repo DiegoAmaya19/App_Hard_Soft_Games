@@ -180,8 +180,6 @@ public class ProductServiceImpl implements ProductService {
 
         productEntity.setNameProduct(productRequestDTO.nameProduct());
 
-        productEntity.setUuid(UUID.randomUUID());
-
         var categoryProduct = categoryProductRepository.findById(productRequestDTO.idCategoryProduct())
                 .orElseThrow(() -> new ResourceNotFoundException("CategoryProduct", "id",
                         productRequestDTO.idCategoryProduct()));

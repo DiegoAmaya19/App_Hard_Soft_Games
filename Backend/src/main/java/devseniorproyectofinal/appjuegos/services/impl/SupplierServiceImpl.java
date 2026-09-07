@@ -36,7 +36,7 @@ public class SupplierServiceImpl implements SupplierService {
 
         // 3. Validar si faltó alguna categoría por encontrar
         if (categories.size() != categoryIds.size()) {
-            throw new ResourceNotFoundException("Una o más categorías no fueron encontradas en la base de datos");
+            throw new ResourceNotFoundException("CategoryProduct", "idCategoryProduct", categoryIds);
         }
 
         // 4. Mapear DTO a Entidad Supplier
@@ -59,7 +59,20 @@ public class SupplierServiceImpl implements SupplierService {
     public SupplierResponseDTO readById(Long id) {
 
         return supplierMapper.toResponseDTO(supplierRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada")));
+                .orElseThrow(() -> new ResourceNotFoundException("Supplier", "id", id)));
+
+    }
+
+    @Override
+    @Transactional
+    public SupplierResponseDTO readByNit(String nit) {
+
+        Supplier supplier = supplierRepository.findByNit(nit);
+        if (supplier == null) {
+            throw new ResourceNotFoundException("Supplier", "Nit", nit);
+        }
+
+        return supplierMapper.toResponseDTO(supplier);
 
     }
 
@@ -67,7 +80,18 @@ public class SupplierServiceImpl implements SupplierService {
     @Transactional
     public List<SupplierResponseDTO> readByCompany(String company) {
 
-        return supplierRepository.findByCompanyContaining(company)
+        return supplierRepository.findByCompanyContainingIgnoreCase(company)
+                .stream()
+                .map(supplierMapper::toResponseDTO)
+                .toList();
+
+    }
+
+    @Override
+    @Transactional
+    public List<SupplierResponseDTO> readByContact(String contact) {
+
+        return supplierRepository.findByContactContainingIgnoreCase(contact)
                 .stream()
                 .map(supplierMapper::toResponseDTO)
                 .toList();
@@ -98,7 +122,7 @@ public class SupplierServiceImpl implements SupplierService {
     public SupplierResponseDTO update(Long id, SupplierRequestDTO supplierRequest) {
 
         var entity = supplierRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria no encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("Supplier", "id", id));
 
         entity.setNit(supplierRequest.nit());
 
@@ -108,7 +132,7 @@ public class SupplierServiceImpl implements SupplierService {
 
         // Validar si faltó alguna categoría por encontrar
         if (categories.size() != categoryIds.size()) {
-            throw new ResourceNotFoundException("Una o más categorías no fueron encontradas en la base de datos");
+            throw new ResourceNotFoundException("CategoryProduct", "idCategoryProduct", categoryIds);
         }
 
         entity.setCategoryProducts(categories);
@@ -129,7 +153,7 @@ public class SupplierServiceImpl implements SupplierService {
     @Transactional
     public List<SupplierResponseDTO> readByCategory(String nameProduct) {
 
-        return supplierRepository.findByCategoryProductsNameCategoryProductContaining(nameProduct).stream()
+        return supplierRepository.findByCategoryProductsNameCategoryProductContainingIgnoreCase(nameProduct).stream()
                 .map(supplierMapper::toResponseDTO)
                 .toList();
 
@@ -144,7 +168,7 @@ public class SupplierServiceImpl implements SupplierService {
     }
 
     @Override
-    public List<Long> IdsCategories() {
+    public List<Long> idsCategories() {
 
         return supplierRepository.findAll().stream()
                 .flatMap(supplier -> supplier.getCategoryProducts().stream())

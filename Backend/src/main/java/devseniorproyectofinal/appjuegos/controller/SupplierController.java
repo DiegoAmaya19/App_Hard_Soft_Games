@@ -1,5 +1,6 @@
 package devseniorproyectofinal.appjuegos.controller;
 
+import java.net.URI;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -11,10 +12,12 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.SupplierRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.SupplierResponseDTO;
 import devseniorproyectofinal.appjuegos.services.SupplierService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @RestController
@@ -25,9 +28,18 @@ public class SupplierController {
     private final SupplierService supplierService;
 
     @PostMapping("/create")
-    public ResponseEntity<SupplierResponseDTO> createSupplier(@RequestBody SupplierRequestDTO supplier) {
+    public ResponseEntity<SupplierResponseDTO> createSupplier(@Valid @RequestBody SupplierRequestDTO supplier) {
 
-        return ResponseEntity.ok(supplierService.createSupplier(supplier));
+        var supplierResponseDTO = supplierService.createSupplier(supplier);
+
+        URI location = MvcUriComponentsBuilder
+                .fromMethodCall(
+                        MvcUriComponentsBuilder.on(SupplierController.class)
+                                .readById(supplierResponseDTO.idSupplier()))
+                .build()
+                .toUri();
+
+        return ResponseEntity.created(location).body(supplierResponseDTO);
 
     }
 
@@ -53,28 +65,29 @@ public class SupplierController {
     }
 
     @GetMapping("count")
-    public ResponseEntity<Long> countSuppliers(){
-        
+    public ResponseEntity<Long> countSuppliers() {
+
         return ResponseEntity.ok(supplierService.countSuppliers());
 
     }
 
     @GetMapping("/namecategory/{nameCategory}")
-    public ResponseEntity<List<SupplierResponseDTO>> readByNameCategory(@PathVariable String nameCategory){
-        
+    public ResponseEntity<List<SupplierResponseDTO>> readByNameCategory(@PathVariable String nameCategory) {
+
         return ResponseEntity.ok(supplierService.readByCategory(nameCategory));
 
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<SupplierResponseDTO> update(@PathVariable Long id, @RequestBody SupplierRequestDTO supllSupplierRequestDTO) {
+    public ResponseEntity<SupplierResponseDTO> update(@PathVariable Long id,
+            @RequestBody SupplierRequestDTO supllSupplierRequestDTO) {
 
         return ResponseEntity.ok(supplierService.update(id, supllSupplierRequestDTO));
 
     }
 
     @DeleteMapping("/delete/{id}")
-    public void delete(@PathVariable Long id){
+    public void delete(@PathVariable Long id) {
 
         supplierService.delete(id);
 
