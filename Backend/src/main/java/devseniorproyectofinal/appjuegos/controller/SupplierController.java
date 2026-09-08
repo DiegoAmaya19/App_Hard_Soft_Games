@@ -50,10 +50,24 @@ public class SupplierController {
 
     }
 
+    @GetMapping("/nit/{nit}")
+    public ResponseEntity<SupplierResponseDTO> readByNit(@PathVariable String nit) {
+
+        return ResponseEntity.ok(supplierService.readByNit(nit));
+
+    }
+
     @GetMapping("/company/{company}")
     public ResponseEntity<List<SupplierResponseDTO>> readByCompany(@PathVariable String company) {
 
         return ResponseEntity.ok(supplierService.readByCompany(company));
+
+    }
+
+    @GetMapping("/contact/{contact}")
+    public ResponseEntity<List<SupplierResponseDTO>> readByContact(@PathVariable String contact) {
+
+        return ResponseEntity.ok(supplierService.readByContact(contact));
 
     }
 
@@ -64,7 +78,7 @@ public class SupplierController {
 
     }
 
-    @GetMapping("count")
+    @GetMapping("/count")
     public ResponseEntity<Long> countSuppliers() {
 
         return ResponseEntity.ok(supplierService.countSuppliers());
@@ -82,7 +96,16 @@ public class SupplierController {
     public ResponseEntity<SupplierResponseDTO> update(@PathVariable Long id,
             @RequestBody SupplierRequestDTO supllSupplierRequestDTO) {
 
-        return ResponseEntity.ok(supplierService.update(id, supllSupplierRequestDTO));
+        var supplierResponseDTO = supplierService.update(id, supllSupplierRequestDTO);
+
+        URI location = MvcUriComponentsBuilder
+                .fromMethodCall(
+                        MvcUriComponentsBuilder.on(SupplierController.class)
+                                .readById(supplierResponseDTO.idSupplier()))
+                .build()
+                .toUri();
+
+        return ResponseEntity.created(location).body(supplierResponseDTO);
 
     }
 
