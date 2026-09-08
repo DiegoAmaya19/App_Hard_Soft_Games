@@ -20,17 +20,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.AccessLevel;
 
-/**
- * Entidad de producto que representa un producto en la base de datos.
- * @param idProduct Identificador único del producto.
- * @param uuid Identificador único universal del producto.
- * @param nameProduct Nombre del producto.
- * @param categoryProduct Categoría a la que pertenece el producto.
- * @param stock Cantidad de stock disponible del producto.
- * @param productDetails Detalles adicionales del producto.
- * Product
- */
-
 @Entity
 @Getter
 @Setter
@@ -39,7 +28,7 @@ import lombok.AccessLevel;
 @AllArgsConstructor
 @Table(name = "product")
 public class Product {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
@@ -47,8 +36,8 @@ public class Product {
     private Long idProduct;
 
     @Builder.Default
-    @Column(name = "uuid", unique = true, updatable = true, nullable = false)
-    //@Setter(AccessLevel.NONE)
+    @Column(name = "uuid", unique = true, updatable = false, nullable = false)
+    @Setter(AccessLevel.NONE)
     private UUID uuid = UUID.randomUUID();
 
     @Column(name = "name_product", length = 70, nullable = false)
@@ -63,5 +52,5 @@ public class Product {
 
     @OneToOne(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private ProductDetails productDetails;
-    
+
 }

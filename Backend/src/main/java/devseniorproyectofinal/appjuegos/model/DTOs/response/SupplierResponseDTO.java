@@ -4,6 +4,7 @@ import java.util.List;
 
 public record SupplierResponseDTO(
 
+        Long idSupplier,
         String nit,
         String company,
         String contact,

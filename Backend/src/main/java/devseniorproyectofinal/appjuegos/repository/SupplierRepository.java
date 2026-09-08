@@ -10,8 +10,12 @@ import devseniorproyectofinal.appjuegos.model.entity.Supplier;
 @Repository
 public interface SupplierRepository extends JpaRepository<Supplier, Long> {
 
-    List<Supplier> findByCompanyContaining(String company);
+    Supplier findByNit(String nit);
 
-    List<Supplier> findByCategoryProductsNameCategoryProductContaining(String nameProduct);
+    List<Supplier> findByCategoryProductsNameCategoryProductContainingIgnoreCase(String nameProduct);
+    
+    List<Supplier> findByCompanyContainingIgnoreCase(String company);
+
+    List<Supplier> findByContactContainingIgnoreCase(String contact);
 
 }

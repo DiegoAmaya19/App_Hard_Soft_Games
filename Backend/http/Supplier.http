@@ -3,20 +3,26 @@ POST http://localhost:8080/api/supplier/create
 Content-Type: application/json
 
 {
-    "nit": "857463518-1",
+    "nit": "463345213-1",
     "idCategoryProducts": [
         1
     ],
-    "company": "Pezca sas",
-    "contact": "Alonso Parra",
-    "phoneContact": "3215467310"
+    "company": "Pollos sas",
+    "contact": "Marcos Antonio Vergara",
+    "phoneContact": "3214565432"
 }
 
 ###
 GET http://localhost:8080/api/supplier/id/2
 
 ###
-GET http://localhost:8080/api/supplier/company/Flo
+GET http://localhost:8080/api/supplier/nit/877652434-1
+
+###
+GET http://localhost:8080/api/supplier/company/PO
+
+###
+GET http://localhost:8080/api/supplier/contact/ale
 
 ###
 GET http://localhost:8080/api/supplier/all
@@ -25,20 +31,20 @@ GET http://localhost:8080/api/supplier/all
 GET http://localhost:8080/api/supplier/count    
 
 ###
-GET http://localhost:8080/api/supplier/namecategory/Compu
+GET http://localhost:8080/api/supplier/namecategory/comp
 
 ###
-PUT http://localhost:8080/api/supplier/update/12
+PUT http://localhost:8080/api/supplier/update/1
 Content-Type: application/json
 
 {
-    "nit": "463345213-1",
+    "nit": "877652434-1",
     "idCategoryProducts": [
-        2
+        1
     ],
-    "company": "Pollos sas",
-    "contact": "Marcos Antonio Vergara",
-    "phoneContact": "3214565432"
+    "company": "Pesas sas",
+    "contact": "Alejandro Martinez",
+    "phoneContact": "3214567837"
 }
 
 ###
