@@ -31,4 +31,5 @@ public class TypeUser {
     @Enumerated(EnumType.STRING)
     @Column(name="type_user", nullable = false)
     private TypeUserEnum typeUser;
+    
 }
