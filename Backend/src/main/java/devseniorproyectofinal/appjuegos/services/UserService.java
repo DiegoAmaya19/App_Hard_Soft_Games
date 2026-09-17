@@ -3,7 +3,6 @@ package devseniorproyectofinal.appjuegos.services;
 import java.util.List;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
-import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
 import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 
@@ -22,28 +21,28 @@ public interface UserService {
     List<UserResponseDTO> readByTypeUser(TypeUserEnum type);
 
     // Metodo de Read for name
-    List<UserDetailsResponseDTO> readByName(String name);
+    List<UserResponseDTO> readByName(String name);
 
     // Metodo de Read for last name
-    List<UserDetailsResponseDTO> readByLastName(String lastName);
+    List<UserResponseDTO> readByLastName(String lastName);
 
     // Metodo de Read for email
-    List<UserDetailsResponseDTO> readByEmail(String email);
+    List<UserResponseDTO> readByEmail(String email);
 
     // Metodo de Read for address
-    List<UserDetailsResponseDTO> readByAddress(String address);
+    List<UserResponseDTO> readByAddress(String address);
 
     // Metodo de Read for city
-    List<UserDetailsResponseDTO> readByCity(String city);
+    List<UserResponseDTO> readByCity(String city);
 
     // Metodo de Read for Id, para los detalles del usuario
-    UserDetailsResponseDTO readUserDetailsById(Long id);
+    UserResponseDTO readUserDetailsById(Long id);
 
     // Metodo de Read All
     List<UserResponseDTO> readAll();
     
     // Metodo de Update
-    UserDetailsResponseDTO update(Long id, UserRequestDTO userRequestDTO);
+    UserResponseDTO update(Long id, UserRequestDTO userRequestDTO);
 
     // Metodo de Delete
     void delete(Long id);

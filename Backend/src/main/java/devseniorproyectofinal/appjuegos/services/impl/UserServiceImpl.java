@@ -7,7 +7,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import devseniorproyectofinal.appjuegos.mapper.UserMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
-import devseniorproyectofinal.appjuegos.model.DTOs.response.UserDetailsResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
 import devseniorproyectofinal.appjuegos.model.entity.User;
 import devseniorproyectofinal.appjuegos.model.entity.UserDetails;
@@ -68,17 +67,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public UserResponseDTO readByUsername(String username) {
-        var user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Error en el username"));
-        return userMapper.toResponseDTO(user);
-    }
+    public List<UserResponseDTO> readByUsername(String username) {
 
-    @Override
-    @Transactional
-    public List<UserResponseDTO> readByTypeUser(TypeUserEnum type) {
-
-        var users = userRepository.findByTypeUserTypeUser(type);
+        var users = userRepository.findByUsernameContainingIgnoreCase(username);
 
         return users.stream()
                 .map(userMapper::toResponseDTO)
@@ -88,57 +79,83 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public List<UserDetailsResponseDTO> readByName(String name) {
-        var users = userRepository.findByUserDetailsName(name);
+    public List<UserResponseDTO> readByTypeUser(TypeUserEnum type) {
+
+        var users = userRepository.findByTypeUserTypeUserContainingIgnoreCase(type);
+
         return users.stream()
-                .map(userMapper::toResponseDetailsDTO)
+                .map(userMapper::toResponseDTO)
                 .toList();
+
     }
 
     @Override
     @Transactional
-    public List<UserDetailsResponseDTO> readByLastName(String lastName) {
-        var users = userRepository.findByUserDetailsLastName(lastName);
+    public List<UserResponseDTO> readByName(String name) {
+
+        var users = userRepository.findByUserDetailsNameContainingIgnoreCase(name);
         return users.stream()
-                .map(userMapper::toResponseDetailsDTO)
+                .map(userMapper::toResponseDTO)
                 .toList();
+
     }
 
     @Override
     @Transactional
-    public UserDetailsResponseDTO readByEmail(String email) {
-        var user = userRepository.findByUserDetailsEmail(email)
-                .orElseThrow(() -> new RuntimeException("Error en el email"));
-        return userMapper.toResponseDetailsDTO(user);
-    }
+    public List<UserResponseDTO> readByLastName(String lastName) {
 
-    @Override
-    @Transactional
-    public List<UserDetailsResponseDTO> readByCity(String city) {
-        var users = userRepository.findByUserDetailsCity(city);
+        var users = userRepository.findByUserDetailsLastNameContainingIgnoreCase(lastName);
+
         return users.stream()
-                .map(userMapper::toResponseDetailsDTO)
+                .map(userMapper::toResponseDTO)
                 .toList();
+
     }
 
     @Override
     @Transactional
-    public List<UserDetailsResponseDTO> readByNameContaining(String name) {
-        List<User> listUsers = userRepository.findByUserDetailsNameContaining(name);
+    public List<UserResponseDTO> readByEmail(String email) {
 
-        return listUsers.stream()
-                .map(userMapper::toResponseDetailsDTO)
+        var users = userRepository.findByUserDetailsEmailContainingIgnoreCase(email);
+
+        return users.stream()
+                .map(userMapper::toResponseDTO)
                 .toList();
+
     }
 
     @Override
     @Transactional
-    public UserDetailsResponseDTO readUserDetailsById(Long id) {
+    public List<UserResponseDTO> readByAddress(String address) {
+
+        var users = userRepository.findByUserDetailsAddressContainingIgnoreCase(address);
+
+        return users.stream()
+                .map(userMapper::toResponseDTO)
+                .toList();
+
+    }
+
+    @Override
+    @Transactional
+    public List<UserResponseDTO> readByCity(String city) {
+
+        var users = userRepository.findByUserDetailsCityContainingIgnoreCase(city);
+
+        return users.stream()
+                .map(userMapper::toResponseDTO)
+                .toList();
+
+    }
+
+    @Override
+    @Transactional
+    public UserResponseDTO readUserDetailsById(Long id) {
 
         var user = userRepository.findById(id).orElseThrow(
                 () -> new RuntimeException("Error en el Id"));
 
-        return userMapper.toResponseDetailsDTO(user);
+        return userMapper.toResponseDTO(user);
 
     }
 
@@ -156,7 +173,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public UserDetailsResponseDTO update(Long id, UserRequestDTO userRequestDTO) {
+    public UserResponseDTO update(Long id, UserRequestDTO userRequestDTO) {
 
         var userToUpdate = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Error en el Id"));
@@ -168,7 +185,7 @@ public class UserServiceImpl implements UserService {
         userToUpdate.setTypeUser(typeUserRepository.findById(userRequestDTO.idTypeUser())
                 .orElseThrow(() -> new RuntimeException("El id del tipo de usuario es incorrecto")));
 
-        if(!userRepository.existsByUserDetailsIdUser(id)){
+        if (!userRepository.existsByUserDetailsIdUser(id)) {
             userToUpdate.setUserDetails(new UserDetails());
         }
 
@@ -190,7 +207,8 @@ public class UserServiceImpl implements UserService {
         var updatedUser = userRepository.save(userToUpdate);
 
         // Retornamos el usuario actualizado mapeado a DTO response
-        return userMapper.toResponseDetailsDTO(updatedUser);
+        return userMapper.toResponseDTO(updatedUser);
+
     }
 
     @Override
@@ -203,7 +221,6 @@ public class UserServiceImpl implements UserService {
         userRepository.delete(userToDelete);
 
     }
-
 
     @Override
     @Transactional

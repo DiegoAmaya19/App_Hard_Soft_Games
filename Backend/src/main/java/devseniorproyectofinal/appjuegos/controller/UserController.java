@@ -37,7 +37,9 @@ public class UserController {
     // Metodo para la lectura de datos del User R -> Read for ID
     @GetMapping("view/{id}")
     public ResponseEntity<UserResponseDTO> userReadById(@PathVariable Long id){
+
         return ResponseEntity.ok(userService.readById(id));
+    
     }
 
     // Metodo para la lectura de todos los datos del usuario
