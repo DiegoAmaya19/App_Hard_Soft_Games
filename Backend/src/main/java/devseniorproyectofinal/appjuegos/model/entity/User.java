@@ -37,7 +37,7 @@ public class User {
 
     @Builder.Default
     @Column(name = "uuid", unique = true, updatable = true, nullable = false)
-    //@Setter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
     private UUID uuid = UUID.randomUUID();
 
     @Column(name = "user_name")

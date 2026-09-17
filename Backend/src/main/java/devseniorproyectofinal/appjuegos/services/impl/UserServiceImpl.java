@@ -1,10 +1,12 @@
 package devseniorproyectofinal.appjuegos.services.impl;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.UserMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
@@ -59,10 +61,22 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO readById(Long id) {
 
         // Recibimos el user neto
-        var userResponse = userRepository.findById(id).orElseThrow(() -> new RuntimeException("Error en el Id"));
+        var userResponse = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "Id",id));
 
         // Mapeamos y retornamos el response
         return userMapper.toResponseDTO(userResponse);
+    }
+
+    @Override
+    @Transactional
+    public UserResponseDTO readByUuid(String uuid) {
+
+        // var userEntity = userRepository.findByUuid(UUID.fromString(uuid))
+        //         .orElseThrow(() -> new ResourceNotFoundException("User", "UUID", uuid));
+
+        return null;
+
     }
 
     @Override
@@ -227,4 +241,5 @@ public class UserServiceImpl implements UserService {
     public Long countUsers() {
         return userRepository.count();
     }
+
 }

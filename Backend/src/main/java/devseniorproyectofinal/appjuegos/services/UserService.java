@@ -11,6 +11,9 @@ public interface UserService {
     // Metodo de Create
     UserResponseDTO create(UserRequestDTO userResquest);
 
+    // Metod de Read for uuid
+    UserResponseDTO readByUuid(String uuid);
+
     // Metodo de Read for Id
     UserResponseDTO readById(Long id);
 
