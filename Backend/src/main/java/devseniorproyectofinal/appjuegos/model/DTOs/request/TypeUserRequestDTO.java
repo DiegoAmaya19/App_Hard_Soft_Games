@@ -1,8 +1,9 @@
 package devseniorproyectofinal.appjuegos.model.DTOs.request;
 
-public record TypeUserRequestDTO (
+public record TypeUserRequestDTO(
 
-    String typeUser
-){
-    
+        String typeUser
+
+) {
+
 }

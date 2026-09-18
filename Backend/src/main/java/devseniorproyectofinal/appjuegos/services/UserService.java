@@ -38,9 +38,6 @@ public interface UserService {
     // Metodo de Read for city
     List<UserResponseDTO> readByCity(String city);
 
-    // Metodo de Read for Id, para los detalles del usuario
-    UserResponseDTO readUserDetailsById(Long id);
-
     // Metodo de Read All
     List<UserResponseDTO> readAll();
     

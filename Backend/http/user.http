@@ -6,51 +6,50 @@ Content-Type: application/json
     "username": "CarlosTorres",
     "password": "ctorre3343",
     "idTypeUser": 1,
-    "userDetailsRequestDTO":{
-        "name": "Carlos",
-        "lastName": "Torres Cavin",
-        "email": "ctorres@gmail.com",
-        "address": "Cra 52 # 22 - 100",
-        "phone": "3215848956",
-        "city": "Cucuta"
+    "userDetailsRequestDTO": {
+      "name": "Carlos",
+      "lastName": "Torres Cavin",
+      "email": "ctorres@gmail.com",
+      "address": "Cra 52 # 22 - 100",
+      "phone": "3215848956",
+      "city": "Cucuta"
     }
-}
+  }
 
 ###
-GET http://localhost:8080/api/users/view/1
+GET http://localhost:8080/api/users/view
 
 ###
-GET http://localhost:8080/api/users/view/users
+GET http://localhost:8080/api/users/view/6
 
 ###
-GET http://localhost:8080/api/users/view/details/4
+GET http://localhost:8080/api/users/view/all
 
 ###
-GET http://localhost:8080/api/users/view/username/MarcoOlivo
+GET http://localhost:8080/api/users/view/username/t
 
 ###
 GET http://localhost:8080/api/users/view/type/USER
 
 ###
-GET http://localhost:8080/api/users/view/name/Maria Camila
+GET http://localhost:8080/api/users/view/name/Mar
 
 ###
-GET http://localhost:8080/api/users/view/lastname/Martinez Suarez
+GET http://localhost:8080/api/users/view/lastname/Pe
+###
+GET http://localhost:8080/api/users/view/email/jl
 
 ###
-GET http://localhost:8080/api/users/view/email/marcoxon@gmail.com
+GET http://localhost:8080/api/users/view/address/av
 
 ###
 GET http://localhost:8080/api/users/view/city/Bogota
 
 ###
-GET http://localhost:8080/api/users/view/name-containing/Mar
-
-###
 GET http://localhost:8080/api/users/count
 
 ###
-PUT http://localhost:8080/api/users/update/4
+PUT http://localhost:8080/api/users/update/10
 Content-Type: application/json
 
 {

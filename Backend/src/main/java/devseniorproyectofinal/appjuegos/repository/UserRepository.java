@@ -14,12 +14,13 @@ import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 public interface UserRepository extends JpaRepository<User, Long> {
 
     //Optional<User> findByUuid(UUID uuid);
+    Optional<User> findByUuid(UUID uuid);
     
     // Busqueda por el username del user
     List<User> findByUsernameContainingIgnoreCase(String username);
     
     // Busqueda por el tipo de user
-    List<User> findByTypeUserTypeUserContainingIgnoreCase(TypeUserEnum typeUser);
+    List<User> findByTypeUserTypeUser(TypeUserEnum typeUser);
 
     // Busqueda por el nombre del user
     List<User> findByUserDetailsNameContainingIgnoreCase(String name);

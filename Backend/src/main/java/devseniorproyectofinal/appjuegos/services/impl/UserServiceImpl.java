@@ -35,16 +35,10 @@ public class UserServiceImpl implements UserService {
 
         // Asigno directamente el TypeUser
         userEntity.setTypeUser(typeUserRepository.findById(userResquest.idTypeUser())
-                .orElseThrow(() -> new RuntimeException("El id es incorrecto")));
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", userResquest.idTypeUser())));
 
         // Registramos los detalles del user
-        var userDetails = userEntity.getUserDetails();
-
-        // Asociamos el user con el userDetails
-        userDetails.setUser(userEntity);
-
-        // Asociamos el userDetails con el user
-        userEntity.setUserDetails(userDetails);
+        userEntity.getUserDetails().setUser(userEntity);
 
         // En este punto se puede encriptar la contraseña
 
@@ -58,25 +52,25 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public UserResponseDTO readById(Long id) {
+    public UserResponseDTO readByUuid(String uuid) {
 
-        // Recibimos el user neto
-        var userResponse = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("User", "Id",id));
+        var userEntity = userRepository.findByUuid(UUID.fromString(uuid))
+                .orElseThrow(() -> new ResourceNotFoundException("User", "UUID", uuid));
 
-        // Mapeamos y retornamos el response
-        return userMapper.toResponseDTO(userResponse);
+        return userMapper.toResponseDTO(userEntity);
+
     }
 
     @Override
     @Transactional
-    public UserResponseDTO readByUuid(String uuid) {
+    public UserResponseDTO readById(Long id) {
 
-        // var userEntity = userRepository.findByUuid(UUID.fromString(uuid))
-        //         .orElseThrow(() -> new ResourceNotFoundException("User", "UUID", uuid));
+        // Recibimos el user neto
+        var userResponse = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "Id", id));
 
-        return null;
-
+        // Mapeamos y retornamos el response
+        return userMapper.toResponseDTO(userResponse);
     }
 
     @Override
@@ -95,7 +89,7 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public List<UserResponseDTO> readByTypeUser(TypeUserEnum type) {
 
-        var users = userRepository.findByTypeUserTypeUserContainingIgnoreCase(type);
+        var users = userRepository.findByTypeUserTypeUser(type);
 
         return users.stream()
                 .map(userMapper::toResponseDTO)
@@ -108,6 +102,7 @@ public class UserServiceImpl implements UserService {
     public List<UserResponseDTO> readByName(String name) {
 
         var users = userRepository.findByUserDetailsNameContainingIgnoreCase(name);
+
         return users.stream()
                 .map(userMapper::toResponseDTO)
                 .toList();
@@ -159,17 +154,6 @@ public class UserServiceImpl implements UserService {
         return users.stream()
                 .map(userMapper::toResponseDTO)
                 .toList();
-
-    }
-
-    @Override
-    @Transactional
-    public UserResponseDTO readUserDetailsById(Long id) {
-
-        var user = userRepository.findById(id).orElseThrow(
-                () -> new RuntimeException("Error en el Id"));
-
-        return userMapper.toResponseDTO(user);
 
     }
 
