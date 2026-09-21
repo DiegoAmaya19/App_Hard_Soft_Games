@@ -2,6 +2,7 @@ package devseniorproyectofinal.appjuegos.controller;
 
 import java.net.URI;
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -124,10 +125,20 @@ public class UserController {
     }
 
     // Metodo para la actualizar datos del User U -> Update
-    @PutMapping("update/{id}")
-    public ResponseEntity<UserResponseDTO> userUpdate(@Valid @PathVariable Long id,@Valid @RequestBody UserRequestDTO userRequestDTO) {
+    @PutMapping("update/{uuid}")
+    public ResponseEntity<UserResponseDTO> userUpdate(@Valid @PathVariable UUID uuid,
+            @Valid @RequestBody UserRequestDTO userRequestDTO) {
 
-        return ResponseEntity.ok(userService.update(id, userRequestDTO));
+        var userResponseDTO = userService.update(uuid, userRequestDTO);
+
+        URI location = MvcUriComponentsBuilder
+                .fromMethodCall(
+                        MvcUriComponentsBuilder.on(UserController.class)
+                                .userReadByUuid(userResponseDTO.uuid().toString()))
+                .build()
+                .toUri();
+        
+        return ResponseEntity.created(location).body(userResponseDTO);
 
     }
 

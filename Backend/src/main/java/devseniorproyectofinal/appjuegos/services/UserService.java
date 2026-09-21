@@ -1,6 +1,7 @@
 package devseniorproyectofinal.appjuegos.services;
 
 import java.util.List;
+import java.util.UUID;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
@@ -42,7 +43,7 @@ public interface UserService {
     List<UserResponseDTO> readAll();
     
     // Metodo de Update
-    UserResponseDTO update(Long id, UserRequestDTO userRequestDTO);
+    UserResponseDTO update(UUID uuid, UserRequestDTO userRequestDTO);
 
     // Metodo de Delete
     void delete(Long id);

@@ -43,13 +43,13 @@ GET http://localhost:8080/api/users/view/email/jl
 GET http://localhost:8080/api/users/view/address/av
 
 ###
-GET http://localhost:8080/api/users/view/city/Bogota
+GET http://localhost:8080/api/users/view/city/Cu
 
 ###
 GET http://localhost:8080/api/users/count
 
 ###
-PUT http://localhost:8080/api/users/update/10
+PUT http://localhost:8080/api/users/update/8fbe3995-3393-48c3-ba4b-230336ef4384
 Content-Type: application/json
 
 {
@@ -60,11 +60,11 @@ Content-Type: application/json
         "name": "Jessi",
         "lastName": "Lopez Garzon",
         "email": "jlopez@gmail.com",
-        "address": "Avenida 77 # 15 - 68",
+        "address": "Avenida 72 # 15 - 66",
         "phone": "3214578447",
         "city": "Pasto"
     }
 }
 
 ###
-DELETE http://localhost:8080/api/users/delete/9
+DELETE http://localhost:8080/api/users/delete/6

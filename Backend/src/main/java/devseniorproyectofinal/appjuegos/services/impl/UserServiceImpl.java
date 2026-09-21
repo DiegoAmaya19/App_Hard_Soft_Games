@@ -171,19 +171,19 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public UserResponseDTO update(Long id, UserRequestDTO userRequestDTO) {
+    public UserResponseDTO update(UUID uuid, UserRequestDTO userRequestDTO) {
 
-        var userToUpdate = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Error en el Id"));
+        var userToUpdate = userRepository.findByUuid(uuid)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "UUID", uuid));
 
         // Actualizamos los campos del usuario
         userToUpdate.setUsername(userRequestDTO.username());
         userToUpdate.setPassword(userRequestDTO.password());
 
         userToUpdate.setTypeUser(typeUserRepository.findById(userRequestDTO.idTypeUser())
-                .orElseThrow(() -> new RuntimeException("El id del tipo de usuario es incorrecto")));
+                .orElseThrow(() -> new ResourceNotFoundException("TypeUser", "Id TypeUser", userRequestDTO.idTypeUser())));
 
-        if (!userRepository.existsByUserDetailsIdUser(id)) {
+        if (!userRepository.existsByUserDetailsIdUser(userToUpdate.getIdUser())) {
             userToUpdate.setUserDetails(new UserDetails());
         }
 
