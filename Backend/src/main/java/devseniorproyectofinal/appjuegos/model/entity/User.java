@@ -1,5 +1,7 @@
 package devseniorproyectofinal.appjuegos.model.entity;
 
+import java.util.UUID;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,6 +18,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.AccessLevel;
 
 @Entity
 @Getter
@@ -28,7 +31,14 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Setter(AccessLevel.NONE)
+    @Column(updatable = false)
     private Long idUser;
+
+    @Builder.Default
+    @Column(name = "uuid", unique = true, updatable = true, nullable = false)
+    @Setter(AccessLevel.NONE)
+    private UUID uuid = UUID.randomUUID();
 
     @Column(name = "user_name")
     private String username;

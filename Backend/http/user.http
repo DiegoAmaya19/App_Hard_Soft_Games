@@ -3,54 +3,53 @@ POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-    "username": "CarlosTorres",
-    "password": "ctorre3343",
-    "idTypeUser": 1,
-    "userDetailsRequestDTO":{
-        "name": "Carlos",
-        "lastName": "Torres Cavin",
-        "email": "ctorres@gmail.com",
-        "address": "Cra 52 # 22 - 100",
-        "phone": "3215848956",
-        "city": "Cucuta"
+    "username": "AlejandraHerrera",
+    "password": "alejaHe34",
+    "idTypeUser": 2,
+    "userDetailsRequestDTO": {
+      "name": "Alejandra Fernanda",
+      "lastName": "Herrera Acosta",
+      "email": "aherrera@gmail.com",
+      "address": "Cra 78 # 21 - 86",
+      "phone": "3215869547",
+      "city": "Barranquilla"
     }
 }
 
 ###
-GET http://localhost:8080/api/users/view/5
+GET http://localhost:8080/api/users/view
 
 ###
-GET http://localhost:8080/api/users/view/users
+GET http://localhost:8080/api/users/view/6
 
 ###
-GET http://localhost:8080/api/users/view/details/4
+GET http://localhost:8080/api/users/view/all
 
 ###
-GET http://localhost:8080/api/users/view/username/MarcoOlivo
+GET http://localhost:8080/api/users/view/username/t
 
 ###
 GET http://localhost:8080/api/users/view/type/USER
 
 ###
-GET http://localhost:8080/api/users/view/name/Maria Camila
+GET http://localhost:8080/api/users/view/name/Mar
 
 ###
-GET http://localhost:8080/api/users/view/lastname/Martinez Suarez
+GET http://localhost:8080/api/users/view/lastname/Pe
+###
+GET http://localhost:8080/api/users/view/email/jl
 
 ###
-GET http://localhost:8080/api/users/view/email/marcoxon@gmail.com
+GET http://localhost:8080/api/users/view/address/av
 
 ###
-GET http://localhost:8080/api/users/view/city/Bogota
-
-###
-GET http://localhost:8080/api/users/view/name-containing/Mar
+GET http://localhost:8080/api/users/view/city/Cu
 
 ###
 GET http://localhost:8080/api/users/count
 
 ###
-PUT http://localhost:8080/api/users/update/4
+PUT http://localhost:8080/api/users/update/8fbe3995-3393-48c3-ba4b-230336ef4384
 Content-Type: application/json
 
 {
@@ -61,11 +60,11 @@ Content-Type: application/json
         "name": "Jessi",
         "lastName": "Lopez Garzon",
         "email": "jlopez@gmail.com",
-        "address": "Avenida 77 # 15 - 68",
+        "address": "Avenida 72 # 15 - 66",
         "phone": "3214578447",
         "city": "Pasto"
     }
 }
 
 ###
-DELETE http://localhost:8080/api/users/delete/9
+DELETE http://localhost:8080/api/users/delete/6
