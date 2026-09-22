@@ -3,18 +3,18 @@ POST http://localhost:8080/api/users/register
 Content-Type: application/json
 
 {
-    "username": "CarlosTorres",
-    "password": "ctorre3343",
-    "idTypeUser": 1,
+    "username": "AlejandraHerrera",
+    "password": "alejaHe34",
+    "idTypeUser": 2,
     "userDetailsRequestDTO": {
-      "name": "Carlos",
-      "lastName": "Torres Cavin",
-      "email": "ctorres@gmail.com",
-      "address": "Cra 52 # 22 - 100",
-      "phone": "3215848956",
-      "city": "Cucuta"
+      "name": "Alejandra Fernanda",
+      "lastName": "Herrera Acosta",
+      "email": "aherrera@gmail.com",
+      "address": "Cra 78 # 21 - 86",
+      "phone": "3215869547",
+      "city": "Barranquilla"
     }
-  }
+}
 
 ###
 GET http://localhost:8080/api/users/view
