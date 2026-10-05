@@ -43,12 +43,12 @@ public class OrderServiceImpl implements OrderService {
         // Verificamos que el usuario exista en la base de datos, si no existe lanzamos
         // una excepción
         entity.setUser(userRepository.findById(orderRequestDTO.idUser())
-                .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado")));
+                .orElseThrow(() -> new ResourceNotFoundException("User","id",orderRequestDTO.idUser())));
 
         // Seteamos la fecha de creación de la orden
         entity.setDateOrderCreated(Instant.now());
 
-        // 1. Extraemos todos los IDs
+        // 1. Extraemos todos los IDs de los ordersDetails
         Set<Long> productIds = orderRequestDTO.orderDetailsRequestDTO().stream()
                 .map(dto -> dto.idProduct())
                 .collect(Collectors.toSet());
