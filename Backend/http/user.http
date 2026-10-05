@@ -17,10 +17,7 @@ Content-Type: application/json
 }
 
 ###
-GET http://localhost:8080/api/users/view
-
-###
-GET http://localhost:8080/api/users/view/6
+GET http://localhost:8080/api/users/view/7
 
 ###
 GET http://localhost:8080/api/users/view/all
@@ -36,6 +33,7 @@ GET http://localhost:8080/api/users/view/name/Mar
 
 ###
 GET http://localhost:8080/api/users/view/lastname/Pe
+
 ###
 GET http://localhost:8080/api/users/view/email/jl
 
