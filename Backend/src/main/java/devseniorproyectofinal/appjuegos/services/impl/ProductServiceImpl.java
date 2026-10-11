@@ -85,20 +85,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public ProductResponseDTO readProductByName(String name) {
+    public List<ProductResponseDTO> readProductByName(String name) {
 
-        var entity = productRepository.findByNameProduct(name)
-                .orElseThrow(() -> new ResourceNotFoundException("Product", "name", name));
-
-        return productMapper.toResponseDTO(entity);
-
-    }
-
-    @Override
-    @Transactional
-    public List<ProductResponseDTO> readProductByNameContaining(String name) {
-
-        var entities = productRepository.findByNameProductContainingOrderByNameProductAsc(name);
+        var entities = productRepository.findByNameProductContainingIgnoreCaseOrderByNameProductAsc(name);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)

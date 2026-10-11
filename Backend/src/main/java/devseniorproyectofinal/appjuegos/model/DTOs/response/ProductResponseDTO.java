@@ -4,18 +4,18 @@ import java.util.UUID;
 
 public record ProductResponseDTO(
 
-    UUID uuid,
+    UUID uuid, // UUID del producto
 
-    String nameProduct,
+    String nameProduct, // Nombre del producto
 
-    String categoryProduct,
+    String categoryProduct, // Nombre de la categoría del producto
     
-    String description,
+    String description, // Descripción del producto
 
-    double price,
+    double price, // Precio del producto
 
-    int stock,
+    int stock, // Cantidad de stock del producto
 
-    String reference
+    String reference // Referencia del producto
     
 ) {}

@@ -57,16 +57,10 @@ public class ProductController {
         return ResponseEntity.ok(productService.readAllProducts());
     }
 
-    // Metodo para la lectura de datos del Product R -> Read for Name
-    @GetMapping("/name/{name}")
-    public ResponseEntity<ProductResponseDTO> productReadByName(@PathVariable String name) {
-        return ResponseEntity.ok(productService.readProductByName(name));
-    }
-
     // Metodo para la lectura de datos del Product R -> Read for Name Containing
-    @GetMapping("/name/containing/{name}")
+    @GetMapping("/name/{name}")
     public ResponseEntity<List<ProductResponseDTO>> productReadByNameContaining(@PathVariable String name) {
-        var products = productService.readProductByNameContaining(name);
+        var products = productService.readProductByName(name);
         if (products.isEmpty()) {
             return ResponseEntity.noContent().build();
         }

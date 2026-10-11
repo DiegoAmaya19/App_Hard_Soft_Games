@@ -3,13 +3,13 @@ POST http://localhost:8080/api/products/register
 Content-Type: application/json
 
 {
-    "nameProduct": "Lenovo ThinkPad 3014",
+    "nameProduct": "Portatil ASUS MDF 23",
     "idCategoryProduct": 1,
-    "stock": 5,
+    "stock": 10,
     "productDetailsRequestDTO": {
-      "description": "Portatil Marca Lenovo, procesador Intel Core i 5 13th, Grafica Intel G23, 8 Gb RAM",
-      "price": 3800000,
-      "reference": "LV-4548"
+      "description": "Portatil Marca SUS, procesador Intel Core i 7 13th, Grafica Intel GF23, 32 Gb RAM",
+      "price": 4956800,
+      "reference": "AS-67838"
     }
 }
 
@@ -17,10 +17,7 @@ Content-Type: application/json
 GET http://localhost:8080/api/products/all
 
 ###
-GET http://localhost:8080/api/products/name/Computador HP 4533TX
-
-###
-GET http://localhost:8080/api/products/name/containing/Computador
+GET http://localhost:8080/api/products/name/4533
 
 ###
 GET http://localhost:8080/api/products/categoryproduct/computadores
@@ -53,4 +50,4 @@ Content-Type: application/json
   }
 
 ###
-DELETE http://localhost:8080/api/products/delete/00294e63-4ecc-4781-b19e-7cba12b2a2cc
+DELETE http://localhost:8080/api/products/delete/6eb284b1-d04e-4bcd-a7c3-c8b41fcc9b59

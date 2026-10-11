@@ -19,11 +19,8 @@ public interface ProductService {
     // Metodo de Read All
     Iterable<ProductResponseDTO> readAllProducts();
 
-    // Metodo de Read for name
-    ProductResponseDTO readProductByName(String name);
-
     // Metodo de Read for name that contains
-    List<ProductResponseDTO> readProductByNameContaining(String name);
+    List<ProductResponseDTO> readProductByName(String name);
 
     // Metodo de Read for type product
     List<ProductResponseDTO> readProductByNameCategoryProduct(String categoryProduct);

@@ -20,11 +20,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     // Buscar productos por UUID
     Optional<Product> findByUuid(UUID uuid);
     
-    // Buscar productos por nombre
-    Optional<Product> findByNameProduct(String nameProduct);
-    
     // Buscar productos por nombre que contiene
-    List<Product> findByNameProductContainingOrderByNameProductAsc(String nameProduct);
+    List<Product> findByNameProductContainingIgnoreCaseOrderByNameProductAsc(String nameProduct);
     
     // Buscar productos por tipo de producto
     List<Product> findByCategoryProductNameCategoryProductContainingIgnoreCase(String nameCategoryProduct);
