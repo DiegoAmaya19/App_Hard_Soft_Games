@@ -2,16 +2,16 @@
 POST http://localhost:8080/api/products/register
 Content-Type: application/json
 
-{
-    "nameProduct": "Portatil ASUS MDF 23",
+  {
+    "nameProduct": "Licencia Windows 11 Home",
     "idCategoryProduct": 1,
-    "stock": 10,
+    "stock": 876,
     "productDetailsRequestDTO": {
-      "description": "Portatil Marca SUS, procesador Intel Core i 7 13th, Grafica Intel GF23, 32 Gb RAM",
-      "price": 4956800,
-      "reference": "AS-67838"
+      "description": "Clave de activación digital Windows 11 Home 32 bits",
+      "price": 110000,
+      "reference": "MS-W11H-OEM"
     }
-}
+  }
 
 ###
 GET http://localhost:8080/api/products/all
@@ -35,17 +35,17 @@ GET http://localhost:8080/api/products/stock/10
 GET http://localhost:8080/api/products/stock/asc
 
 ###
-PUT http://localhost:8080/api/products/update/14
+PUT http://localhost:8080/api/products/update/1
 Content-Type: application/json
 
-{
-    "nameProduct": "Licencia McAfee 23 V",
+  {
+    "nameProduct": "Licencia Windows 11 Pro OEM",
     "idCategoryProduct": 2,
-    "stock": 20,
+    "stock": 100,
     "productDetailsRequestDTO": {
-      "description": "Clave de activación digital McAfee 23V",
-      "price": 40000.00,
-      "reference": "MC-23V"
+      "description": "Clave de activación digital Windows 11 Profesional 64 bits",
+      "price": 150000,
+      "reference": "MS-W11P-OEM"
     }
   }
 

@@ -3,8 +3,8 @@ POST http://localhost:8080/api/categoryproduct/create
 Content-Type: application/json
 
 {
-    "nameCategoryProduct": "Para eliminar",
-    "descriptionCategoryProduct": "Para eliminar descri"
+    "nameCategoryProduct": "Sofware y Programas",
+    "descriptionCategoryProduct": "Sofware y Programas"
 }
 
 ###
