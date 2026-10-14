@@ -19,6 +19,7 @@ import devseniorproyectofinal.appjuegos.model.DTOs.response.CategoryProductRespo
 import devseniorproyectofinal.appjuegos.services.CategoryProductService;
 import lombok.AllArgsConstructor;
 
+
 @RestController()
 @RequestMapping("api/categoryproduct")
 @AllArgsConstructor
