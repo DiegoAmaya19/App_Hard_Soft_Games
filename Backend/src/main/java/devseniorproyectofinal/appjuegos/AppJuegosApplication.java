@@ -9,4 +9,4 @@ public class AppJuegosApplication {
 		SpringApplication.run(AppJuegosApplication.class, args);
 	}
 
-}
+}	
