@@ -3,6 +3,10 @@ package devseniorproyectofinal.appjuegos.controller;
 import java.net.URI;
 import java.util.List;
 
+
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -12,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
@@ -58,9 +63,15 @@ public class ProductController {
     }
 
     // Metodo para la lectura de datos del Product R -> Read for Name Containing
-    @GetMapping("/name/{name}")
-    public ResponseEntity<List<ProductResponseDTO>> productReadByNameContaining(@PathVariable String name) {
-        var products = productService.readProductByName(name);
+    @GetMapping("/name")
+    public ResponseEntity<List<ProductResponseDTO>> productReadByNameContaining(
+            @RequestParam(required = false) String name,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by("nameProduct").ascending());
+
+        var products = productService.readProductByName(name, pageable);
         if (products.isEmpty()) {
             return ResponseEntity.noContent().build();
         }

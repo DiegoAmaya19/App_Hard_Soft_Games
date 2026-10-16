@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -21,7 +22,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     Optional<Product> findByUuid(UUID uuid);
     
     // Buscar productos por nombre que contiene
-    List<Product> findByNameProductContainingIgnoreCaseOrderByNameProductAsc(String nameProduct);
+    List<Product> findByNameProductContainingIgnoreCaseOrderByNameProductAsc(String nameProduct, Pageable pageable);
     
     // Buscar productos por tipo de producto
     List<Product> findByCategoryProductNameCategoryProductContainingIgnoreCase(String nameCategoryProduct);

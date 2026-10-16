@@ -3,6 +3,7 @@ package devseniorproyectofinal.appjuegos.services.impl;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
@@ -85,9 +86,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public List<ProductResponseDTO> readProductByName(String name) {
+    public List<ProductResponseDTO> readProductByName(String name, Pageable pageable) {
 
-        var entities = productRepository.findByNameProductContainingIgnoreCaseOrderByNameProductAsc(name);
+        var entities = productRepository.findByNameProductContainingIgnoreCaseOrderByNameProductAsc(name, pageable);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)

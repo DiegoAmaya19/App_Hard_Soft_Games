@@ -2,6 +2,8 @@ package devseniorproyectofinal.appjuegos.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
 
@@ -20,7 +22,7 @@ public interface ProductService {
     Iterable<ProductResponseDTO> readAllProducts();
 
     // Metodo de Read for name that contains
-    List<ProductResponseDTO> readProductByName(String name);
+    List<ProductResponseDTO> readProductByName(String name, Pageable pageable);
 
     // Metodo de Read for type product
     List<ProductResponseDTO> readProductByNameCategoryProduct(String categoryProduct);
