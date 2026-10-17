@@ -17,7 +17,7 @@ Content-Type: application/json
 GET http://localhost:8080/api/products/all
 
 ###
-GET http://localhost:8080/api/products/name?name=&page=1&size=7
+GET http://localhost:8080/api/products/name?name=H&page=0&size=3
 
 ###
 GET http://localhost:8080/api/products/categoryproduct/computadores
