@@ -57,8 +57,13 @@ public class ProductController {
 
     // Metodo para la lectura de todos los productos R -> Read All
     @GetMapping("/all")
-    public ResponseEntity<Iterable<ProductResponseDTO>> productReadAll() {
-        return ResponseEntity.ok(productService.readAllProducts());
+    public ResponseEntity<Iterable<ProductResponseDTO>> productReadAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        return ResponseEntity.ok(productService.readAllProducts(pageable));
     }
 
     // Metodo para la lectura de datos del Product R -> Read for Name Containing
@@ -124,9 +129,13 @@ public class ProductController {
     // Metodo para la lectura de datos del product R -> Read for Stock orden
     // Ascendente
     @GetMapping("/stock/asc")
-    public ResponseEntity<List<ProductResponseDTO>> productReadByStockAsc() {
+    public ResponseEntity<List<ProductResponseDTO>> productReadByStockAsc(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
 
-        var products = productService.readProductByStockAsc();
+        Pageable pageable = PageRequest.of(page, size);
+
+        var products = productService.readProductByStockAsc(pageable);
 
         if (products.isEmpty()) {
             return ResponseEntity.noContent().build();
@@ -153,6 +162,12 @@ public class ProductController {
 
         return ResponseEntity.noContent().build();
 
+    }
+
+    @GetMapping ("/count")
+    public ResponseEntity<Long> countProducts() {
+        Long count = productService.countProducts();
+        return ResponseEntity.ok(count);
     }
 
 }

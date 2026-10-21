@@ -74,9 +74,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public Iterable<ProductResponseDTO> readAllProducts() {
+    public Iterable<ProductResponseDTO> readAllProducts(Pageable pageable) {
 
-        var entities = productRepository.findAllByOrderByStockAsc();
+        var entities = productRepository.findAllByOrderByNameProductAsc(pageable);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -151,9 +151,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public List<ProductResponseDTO> readProductByStockAsc() {
+    public List<ProductResponseDTO> readProductByStockAsc(Pageable pageable) {
 
-        var entities = productRepository.findAllByOrderByStockAsc();
+        var entities = productRepository.findAllByOrderByStockAsc(pageable);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -192,6 +192,11 @@ public class ProductServiceImpl implements ProductService {
 
         productRepository.deleteByUuid(UUID.fromString(uuid));
 
+    }
+
+    @Override
+    public Long countProducts() {
+        return productRepository.count();
     }
 
 }
