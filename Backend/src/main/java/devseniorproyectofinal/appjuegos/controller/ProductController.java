@@ -2,6 +2,7 @@ package devseniorproyectofinal.appjuegos.controller;
 
 import java.net.URI;
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -146,11 +147,11 @@ public class ProductController {
     }
 
     // Metodo para la actualizacion de un producto U -> Update
-    @PutMapping("/update/{id}")
-    public ResponseEntity<ProductResponseDTO> productUpdate(@PathVariable Long id,
+    @PutMapping("/update/{uuid}")
+    public ResponseEntity<ProductResponseDTO> productUpdate(@PathVariable String uuid,
             @Valid @RequestBody ProductRequestDTO productRequestDTO) {
 
-        return ResponseEntity.ok(productService.updateProduct(id, productRequestDTO));
+        return ResponseEntity.ok(productService.updateProduct(UUID.fromString(uuid), productRequestDTO));
 
     }
 

@@ -1,6 +1,7 @@
 package devseniorproyectofinal.appjuegos.services;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.data.domain.Pageable;
 
@@ -39,7 +40,7 @@ public interface ProductService {
     List<ProductResponseDTO> readProductByStockAsc(Pageable pageable);
 
     // Metodo de Update
-    ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO);
+    ProductResponseDTO updateProduct(UUID uuid, ProductRequestDTO productRequestDTO);
 
     // Metodo de Delete
     void deleteProduct(String uuid);

@@ -163,10 +163,10 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO) {
+    public ProductResponseDTO updateProduct(UUID uuid, ProductRequestDTO productRequestDTO) {
 
-        var productEntity = productRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Product", "id", id));
+        var productEntity = productRepository.findByUuid(uuid)
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "UUID", uuid));
 
         productEntity.setNameProduct(productRequestDTO.nameProduct());
 
