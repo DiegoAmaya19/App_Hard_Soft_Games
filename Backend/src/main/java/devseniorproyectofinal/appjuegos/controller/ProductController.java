@@ -151,7 +151,16 @@ public class ProductController {
     public ResponseEntity<ProductResponseDTO> productUpdate(@PathVariable String uuid,
             @Valid @RequestBody ProductRequestDTO productRequestDTO) {
 
-        return ResponseEntity.ok(productService.updateProduct(UUID.fromString(uuid), productRequestDTO));
+        var productResponseDTO = productService.updateProduct(UUID.fromString(uuid), productRequestDTO);
+
+        URI location = MvcUriComponentsBuilder
+                .fromMethodCall(
+                        MvcUriComponentsBuilder.on(ProductController.class)
+                                .productReadByUuid(productResponseDTO.uuid().toString()))
+                .build()
+                .toUri();
+
+        return ResponseEntity.created(location).body(productResponseDTO);
 
     }
 
@@ -165,7 +174,7 @@ public class ProductController {
 
     }
 
-    @GetMapping ("/count")
+    @GetMapping("/count")
     public ResponseEntity<Long> countProducts() {
         Long count = productService.countProducts();
         return ResponseEntity.ok(count);

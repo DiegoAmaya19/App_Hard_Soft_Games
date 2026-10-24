@@ -35,11 +35,11 @@ GET http://localhost:8080/api/products/stock/10
 GET http://localhost:8080/api/products/stock/asc
 
 ###
-PUT http://localhost:8080/api/products/update/1
+PUT http://localhost:8080/api/products/update/0a30100e-fb9a-45bc-b5c5-39c95c36a95e
 Content-Type: application/json
 
   {
-    "nameProduct": "Licencia Windows 11 Pro OEM",
+    "nameProduct": "Licencia Windows 11 Pro OEM3",
     "idCategoryProduct": 2,
     "stock": 100,
     "productDetailsRequestDTO": {
