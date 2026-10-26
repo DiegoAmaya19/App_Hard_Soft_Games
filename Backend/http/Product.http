@@ -17,6 +17,9 @@ Content-Type: application/json
 GET http://localhost:8080/api/products/all?page=0&size=3
 
 ###
+GET http://localhost:8080/api/products/uuid/0a30100e-fb9a-45bc-b5c5-39c95c36a95e
+
+###
 GET http://localhost:8080/api/products/name?name=Hhh&page=0&size=3
 
 ###
