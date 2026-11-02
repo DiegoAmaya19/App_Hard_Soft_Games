@@ -17,7 +17,8 @@ public record SupplierRequestDTO(
 
         @NotNull(message = "Las categorías del proveedor son obligatorias")
         @NotEmpty(message = "El proveedor debe tener al menos una categoría")
-        List<@NotNull(message = "El ID de la categoría es obligatorio") @Positive(message = "El ID de la categoría debe ser positivo") Long> idCategoryProducts,
+        List<@NotNull(message = "El ID de la categoría es obligatorio") @Positive(message = "El ID de la categoría debe ser positivo") Long>
+        idCategoryProducts,
 
         @NotBlank(message = "El nombre de la empresa es obligatorio")
         @Size(max = 100, message = "El nombre de la empresa no puede tener más de 100 caracteres")

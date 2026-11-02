@@ -3,6 +3,7 @@ package devseniorproyectofinal.appjuegos.services.impl;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
@@ -73,9 +74,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public Iterable<ProductResponseDTO> readAllProducts() {
+    public Iterable<ProductResponseDTO> readAllProducts(Pageable pageable) {
 
-        var entities = productRepository.findAllByOrderByStockAsc();
+        var entities = productRepository.findAllByOrderByNameProductAsc(pageable);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -85,9 +86,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public List<ProductResponseDTO> readProductByName(String name) {
+    public List<ProductResponseDTO> readProductByName(String name, Pageable pageable) {
 
-        var entities = productRepository.findByNameProductContainingIgnoreCaseOrderByNameProductAsc(name);
+        var entities = productRepository.findByNameProductContainingIgnoreCaseOrderByNameProductAsc(name, pageable);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -150,9 +151,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public List<ProductResponseDTO> readProductByStockAsc() {
+    public List<ProductResponseDTO> readProductByStockAsc(Pageable pageable) {
 
-        var entities = productRepository.findAllByOrderByStockAsc();
+        var entities = productRepository.findAllByOrderByStockAsc(pageable);
 
         return entities.stream()
                 .map(productMapper::toResponseDTO)
@@ -162,10 +163,10 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO) {
+    public ProductResponseDTO updateProduct(UUID uuid, ProductRequestDTO productRequestDTO) {
 
-        var productEntity = productRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Product", "id", id));
+        var productEntity = productRepository.findByUuid(uuid)
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "UUID", uuid));
 
         productEntity.setNameProduct(productRequestDTO.nameProduct());
 
@@ -191,6 +192,11 @@ public class ProductServiceImpl implements ProductService {
 
         productRepository.deleteByUuid(UUID.fromString(uuid));
 
+    }
+
+    @Override
+    public Long countProducts() {
+        return productRepository.count();
     }
 
 }

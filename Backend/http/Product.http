@@ -14,10 +14,13 @@ Content-Type: application/json
   }
 
 ###
-GET http://localhost:8080/api/products/all
+GET http://localhost:8080/api/products/all?page=0&size=3
 
 ###
-GET http://localhost:8080/api/products/name/4533
+GET http://localhost:8080/api/products/uuid/bde35736-2dc5-4fe9-b231-223c996f0c0c
+
+###
+GET http://localhost:8080/api/products/name?name=Hhh&page=0&size=3
 
 ###
 GET http://localhost:8080/api/products/categoryproduct/computadores
@@ -35,11 +38,11 @@ GET http://localhost:8080/api/products/stock/10
 GET http://localhost:8080/api/products/stock/asc
 
 ###
-PUT http://localhost:8080/api/products/update/1
+PUT http://localhost:8080/api/products/update/0a30100e-fb9a-45bc-b5c5-39c95c36a95e
 Content-Type: application/json
 
   {
-    "nameProduct": "Licencia Windows 11 Pro OEM",
+    "nameProduct": "Licencia Windows 11 Pro OEM3",
     "idCategoryProduct": 2,
     "stock": 100,
     "productDetailsRequestDTO": {
@@ -51,3 +54,6 @@ Content-Type: application/json
 
 ###
 DELETE http://localhost:8080/api/products/delete/6eb284b1-d04e-4bcd-a7c3-c8b41fcc9b59
+
+###
+GET http://localhost:8080/api/products/count

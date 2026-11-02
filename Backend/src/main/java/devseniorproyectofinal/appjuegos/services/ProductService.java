@@ -1,6 +1,9 @@
 package devseniorproyectofinal.appjuegos.services;
 
 import java.util.List;
+import java.util.UUID;
+
+import org.springframework.data.domain.Pageable;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
@@ -17,10 +20,10 @@ public interface ProductService {
     ProductResponseDTO readProductByUuid(String uuid);
 
     // Metodo de Read All
-    Iterable<ProductResponseDTO> readAllProducts();
+    Iterable<ProductResponseDTO> readAllProducts(Pageable pageable);
 
     // Metodo de Read for name that contains
-    List<ProductResponseDTO> readProductByName(String name);
+    List<ProductResponseDTO> readProductByName(String name, Pageable pageable);
 
     // Metodo de Read for type product
     List<ProductResponseDTO> readProductByNameCategoryProduct(String categoryProduct);
@@ -34,11 +37,15 @@ public interface ProductService {
     List<ProductResponseDTO> readProductByStock(int stock);
 
     // Metodo de Read All for products
-    List<ProductResponseDTO> readProductByStockAsc();
+    List<ProductResponseDTO> readProductByStockAsc(Pageable pageable);
 
     // Metodo de Update
-    ProductResponseDTO updateProduct(Long id, ProductRequestDTO productRequestDTO);
+    ProductResponseDTO updateProduct(UUID uuid, ProductRequestDTO productRequestDTO);
 
+    // Metodo de Delete
     void deleteProduct(String uuid);
+
+    // Metodo para contar la cantidad de productos
+    Long countProducts();
 
 }
