@@ -2,15 +2,13 @@
 POST http://localhost:8080/api/supplier/create
 Content-Type: application/json
 
-{
-    "nit": "463345213-1",
-    "idCategoryProducts": [
-        1
-    ],
-    "company": "Pollos sas",
-    "contact": "Marcos Antonio Vergara",
-    "phoneContact": "3214565432"
-}
+  {
+    "nit": "830456789-2",
+    "idCategoryProducts": [2, 1],
+    "company": "Componentes PC Bogotá SAS",
+    "contact": "Andrés Pérez",
+    "phoneContact": "3004455667"
+  }
 
 ###
 GET http://localhost:8080/api/supplier/id/2
