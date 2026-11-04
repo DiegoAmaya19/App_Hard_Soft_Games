@@ -3,8 +3,8 @@ POST http://localhost:8080/api/categoryproduct/create
 Content-Type: application/json
 
 {
-    "nameCategoryProduct": "Sofware y Programas",
-    "descriptionCategoryProduct": "Sofware y Programas"
+  "nameCategoryProduct": "Videojuegos y Licencias Digitales",
+  "descriptionCategoryProduct": "Juegos digitales, tarjetas de regalo, suscripciones y contenido descargable (DLC)"
 }
 
 ###
