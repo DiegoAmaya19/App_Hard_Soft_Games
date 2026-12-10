@@ -238,6 +238,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional
     public OrderResponse updateOrderStatusToSent(Long id) {
 
         // Vericamos y obtenemos la order por id
