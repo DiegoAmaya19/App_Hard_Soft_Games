@@ -43,7 +43,7 @@ public class OrderServiceImpl implements OrderService {
         // Verificamos que el usuario exista en la base de datos, si no existe lanzamos
         // una excepción
         entity.setUser(userRepository.findById(orderRequestDTO.idUser())
-                .orElseThrow(() -> new ResourceNotFoundException("User","id",orderRequestDTO.idUser())));
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", orderRequestDTO.idUser())));
 
         // Seteamos la fecha de creación de la orden
         entity.setDateOrderCreated(Instant.now());
@@ -138,7 +138,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByDateRange(Instant startDate, Instant endDate) {
 
         return orderRepository
-                .findByDateOrderCreatedBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .findByDateOrderCreatedBetween(startDate, endDate)
                 .stream()
                 .map(orderMapper::toResponse)
                 .toList();
@@ -150,7 +150,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByDateEndReviewRange(Instant startDate, Instant endDate) {
 
         return orderRepository
-                .findByDateOrderEndReviewBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .findByDateOrderEndReviewBetween(startDate, endDate)
                 .stream()
                 .map(orderMapper::toResponse)
                 .toList();
@@ -162,7 +162,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByDateSentRange(Instant startDate, Instant endDate) {
 
         return orderRepository
-                .findByDateOrderSentBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .findByDateOrderSentBetween(startDate, endDate)
                 .stream()
                 .map(orderMapper::toResponse)
                 .toList();
