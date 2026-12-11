@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.math.BigDecimal;
 
@@ -265,7 +264,7 @@ public class OrderServiceImpl implements OrderService {
 
             entity.setStatus(OrderStatusEnum.ENVIADA);
 
-            entity.setDateOrderEndReview(Instant.now());
+            entity.setDateOrderSent(Instant.now());
 
             return orderMapper.toResponse(orderRepository.save(entity));
 
