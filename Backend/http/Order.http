@@ -7,7 +7,7 @@ Content-Type: application/json
     "orderDetailsRequestDTO": [
         {
             "idProduct": 4,
-            "quantity": 5
+            "quantity": 1
         },
         {
             "idProduct": 7,

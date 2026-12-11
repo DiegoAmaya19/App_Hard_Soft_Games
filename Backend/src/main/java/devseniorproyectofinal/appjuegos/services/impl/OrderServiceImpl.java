@@ -49,6 +49,9 @@ public class OrderServiceImpl implements OrderService {
         // Comvertimos el DTO a entity para poder persistirlo en la base de datos
         Order entity = orderMapper.toEntity(orderRequestDTO);
 
+        // Asignamos Status por inicial
+        entity.setStatus(OrderStatusEnum.CREADA);
+
         // Verificamos que el usuario exista en la base de datos
         // si no existe lanzamos una excepción
         entity.setUser(userRepository.findById(orderRequestDTO.idUser())

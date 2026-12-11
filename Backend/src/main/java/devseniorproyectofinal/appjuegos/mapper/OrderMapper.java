@@ -18,7 +18,7 @@ public interface OrderMapper {
     @Mapping(target = "dateOrderCreated", ignore = true)
     @Mapping(target = "dateOrderEndReview", ignore = true)
     @Mapping(target = "dateOrderSent", ignore = true)
-    @Mapping(target = "status", source = "status", defaultValue = "CREADA")
+    @Mapping(target = "status", ignore = true)
     @Mapping(target = "totalAmount", ignore = true)
     @Mapping(target = "orderDetails", ignore = true)
     Order toEntity(OrderRequestDTO dto);
