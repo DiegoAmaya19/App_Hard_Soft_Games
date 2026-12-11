@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.math.BigDecimal;
 
@@ -34,14 +35,23 @@ public class OrderServiceImpl implements OrderService {
     private final ProductRepository productRepository;
 
     @Override
+    public int getAvailableStock(Long idProduct) {
+
+        var entity = this.productRepository.findById(idProduct)
+                .orElseThrow(() -> new ResourceNotFoundException("Producto", "id", idProduct));
+
+        return entity.getStock();
+    }
+
+    @Override
     @Transactional
     public OrderResponse createOrder(OrderRequestDTO orderRequestDTO) {
 
         // Comvertimos el DTO a entity para poder persistirlo en la base de datos
         Order entity = orderMapper.toEntity(orderRequestDTO);
 
-        // Verificamos que el usuario exista en la base de datos, si no existe lanzamos
-        // una excepción
+        // Verificamos que el usuario exista en la base de datos
+        // si no existe lanzamos una excepción
         entity.setUser(userRepository.findById(orderRequestDTO.idUser())
                 .orElseThrow(() -> new ResourceNotFoundException("User", "id", orderRequestDTO.idUser())));
 
@@ -54,21 +64,27 @@ public class OrderServiceImpl implements OrderService {
                 .collect(Collectors.toSet());
 
         // 2. Traemos todos los productos en UNA SOLA consulta SQL (WHERE id IN (...))
-        List<Product> products = productRepository.findAllById(productIds);
+        Map<Long, Product> productMap = productRepository.findAllById(productIds)
+                .stream()
+                .collect(Collectors.toMap(product -> product.getIdProduct(), p -> p));
 
         // 3. Validamos que estén todos
-        if (products.size() != productIds.size()) {
+        if (productMap.size() != productIds.size()) {
             throw new ResourceNotFoundException("Uno o más productos no fueron encontrados");
         }
-
-        // 4. Mapeamos a un Map para rápida búsqueda por ID
-        Map<Long, Product> productMap = products.stream()
-                .collect(Collectors.toMap(product -> product.getIdProduct(), p -> p));
 
         // 5. Construimos los detalles
         orderRequestDTO.orderDetailsRequestDTO()
                 .forEach(i -> {
+
+                    if (productMap.get(i.idProduct()).getStock() < i.quantity()) {
+                        throw new IllegalArgumentException("El Stock no es suficiente");
+                    }
+
                     Product product = productMap.get(i.idProduct());
+
+                    product.setStock(productMap.get(i.idProduct()).getStock() - i.quantity());
+                    
                     entity.addOrderDetail(
                             OrderDetails.builder()
                                     .order(entity)
@@ -216,7 +232,7 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     public OrderResponse updateOrderStatusToRejected(Long id) {
 
-        // Vericamos y obtenemos la order por id
+        // Verificamos y obtenemos la order por id
         var entity = orderRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("El id de la orden no existe en la BD"));
 

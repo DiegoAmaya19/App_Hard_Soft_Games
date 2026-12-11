@@ -51,7 +51,7 @@ public class Order {
     private Instant dateOrderEndReview;
 
     @Column(name = "dateSent")
-    private Instant dateOrderSent;    
+    private Instant dateOrderSent;   
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
