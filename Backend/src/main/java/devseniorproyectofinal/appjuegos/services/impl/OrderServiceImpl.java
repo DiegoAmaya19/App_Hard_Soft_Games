@@ -126,7 +126,7 @@ public class OrderServiceImpl implements OrderService {
     public OrderResponse readOrderById(Long id) {
 
         return orderMapper.toResponse(orderRepository.findById(id)
-                .orElseThrow(() -> new NullPointerException("Orden no encontrada con el ID " + id)));
+                .orElseThrow(() -> new ResourceNotFoundException("Order","id",id)));
 
     }
 
