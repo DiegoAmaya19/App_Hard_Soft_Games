@@ -22,6 +22,7 @@ import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBui
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 import devseniorproyectofinal.appjuegos.services.OrderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -33,7 +34,7 @@ public class OrderController {
 
     // Metodo para la creacion de una orden C -> Create
     @PostMapping("/register")
-    public ResponseEntity<OrderResponse> registerOrder(@RequestBody OrderRequestDTO orderRequestDTO) {
+    public ResponseEntity<OrderResponse> registerOrder(@Valid @RequestBody OrderRequestDTO orderRequestDTO) {
 
         OrderResponse newOrder = orderService.createOrder(orderRequestDTO);
 
