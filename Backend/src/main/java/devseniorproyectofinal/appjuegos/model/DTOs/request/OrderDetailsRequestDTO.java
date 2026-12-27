@@ -1,5 +1,6 @@
 package devseniorproyectofinal.appjuegos.model.DTOs.request;
 
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 public record OrderDetailsRequestDTO (
@@ -8,6 +9,7 @@ public record OrderDetailsRequestDTO (
     Long idProduct,
 
     @NotNull(message = "Quantity es obligatorio")
+    @Min(1)
     Integer quantity
 
 ) {

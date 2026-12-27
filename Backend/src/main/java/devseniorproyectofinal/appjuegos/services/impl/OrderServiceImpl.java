@@ -34,16 +34,28 @@ public class OrderServiceImpl implements OrderService {
     private final ProductRepository productRepository;
 
     @Override
+    public int getAvailableStock(Long idProduct) {
+
+        var entity = this.productRepository.findById(idProduct)
+                .orElseThrow(() -> new ResourceNotFoundException("Producto", "id", idProduct));
+
+        return entity.getStock();
+    }
+
+    @Override
     @Transactional
     public OrderResponse createOrder(OrderRequestDTO orderRequestDTO) {
 
         // Comvertimos el DTO a entity para poder persistirlo en la base de datos
         Order entity = orderMapper.toEntity(orderRequestDTO);
 
-        // Verificamos que el usuario exista en la base de datos, si no existe lanzamos
-        // una excepción
+        // Asignamos Status por inicial
+        entity.setStatus(OrderStatusEnum.CREADA);
+
+        // Verificamos que el usuario exista en la base de datos
+        // si no existe lanzamos una excepción
         entity.setUser(userRepository.findById(orderRequestDTO.idUser())
-                .orElseThrow(() -> new ResourceNotFoundException("User","id",orderRequestDTO.idUser())));
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", orderRequestDTO.idUser())));
 
         // Seteamos la fecha de creación de la orden
         entity.setDateOrderCreated(Instant.now());
@@ -54,21 +66,27 @@ public class OrderServiceImpl implements OrderService {
                 .collect(Collectors.toSet());
 
         // 2. Traemos todos los productos en UNA SOLA consulta SQL (WHERE id IN (...))
-        List<Product> products = productRepository.findAllById(productIds);
+        Map<Long, Product> productMap = productRepository.findAllById(productIds)
+                .stream()
+                .collect(Collectors.toMap(product -> product.getIdProduct(), p -> p));
 
         // 3. Validamos que estén todos
-        if (products.size() != productIds.size()) {
+        if (productMap.size() != productIds.size()) {
             throw new ResourceNotFoundException("Uno o más productos no fueron encontrados");
         }
-
-        // 4. Mapeamos a un Map para rápida búsqueda por ID
-        Map<Long, Product> productMap = products.stream()
-                .collect(Collectors.toMap(product -> product.getIdProduct(), p -> p));
 
         // 5. Construimos los detalles
         orderRequestDTO.orderDetailsRequestDTO()
                 .forEach(i -> {
+
+                    if (productMap.get(i.idProduct()).getStock() < i.quantity()) {
+                        throw new IllegalArgumentException("El Stock no es suficiente");
+                    }
+
                     Product product = productMap.get(i.idProduct());
+
+                    product.setStock(productMap.get(i.idProduct()).getStock() - i.quantity());
+                    
                     entity.addOrderDetail(
                             OrderDetails.builder()
                                     .order(entity)
@@ -111,7 +129,7 @@ public class OrderServiceImpl implements OrderService {
     public OrderResponse readOrderById(Long id) {
 
         return orderMapper.toResponse(orderRepository.findById(id)
-                .orElseThrow(() -> new NullPointerException("Orden no encontrada con el ID " + id)));
+                .orElseThrow(() -> new ResourceNotFoundException("Order","id",id)));
 
     }
 
@@ -138,7 +156,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByDateRange(Instant startDate, Instant endDate) {
 
         return orderRepository
-                .findByDateOrderCreatedBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .findByDateOrderCreatedBetween(startDate, endDate)
                 .stream()
                 .map(orderMapper::toResponse)
                 .toList();
@@ -150,7 +168,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByDateEndReviewRange(Instant startDate, Instant endDate) {
 
         return orderRepository
-                .findByDateOrderEndReviewBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .findByDateOrderEndReviewBetween(startDate, endDate)
                 .stream()
                 .map(orderMapper::toResponse)
                 .toList();
@@ -162,7 +180,7 @@ public class OrderServiceImpl implements OrderService {
     public List<OrderResponse> getOrdersByDateSentRange(Instant startDate, Instant endDate) {
 
         return orderRepository
-                .findByDateOrderSentBetween(Instant.parse(startDate.toString()), Instant.parse(endDate.toString()))
+                .findByDateOrderSentBetween(startDate, endDate)
                 .stream()
                 .map(orderMapper::toResponse)
                 .toList();
@@ -216,7 +234,7 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     public OrderResponse updateOrderStatusToRejected(Long id) {
 
-        // Vericamos y obtenemos la order por id
+        // Verificamos y obtenemos la order por id
         var entity = orderRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("El id de la orden no existe en la BD"));
 
@@ -238,6 +256,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    @Transactional
     public OrderResponse updateOrderStatusToSent(Long id) {
 
         // Vericamos y obtenemos la order por id
@@ -248,7 +267,7 @@ public class OrderServiceImpl implements OrderService {
 
             entity.setStatus(OrderStatusEnum.ENVIADA);
 
-            entity.setDateOrderEndReview(Instant.now());
+            entity.setDateOrderSent(Instant.now());
 
             return orderMapper.toResponse(orderRepository.save(entity));
 

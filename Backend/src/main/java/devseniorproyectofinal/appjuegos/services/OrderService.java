@@ -8,6 +8,9 @@ import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 
 public interface OrderService {
 
+    // Agregar producto a la oreden
+    int getAvailableStock(Long idProduct);
+
     // Metodo de Read All
     List<OrderResponse> readAllOrders();
     
